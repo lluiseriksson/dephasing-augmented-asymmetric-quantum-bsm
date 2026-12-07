@@ -226,7 +226,7 @@ displaying an asymptotic $O(N)$ ancilla-drop ratio $(\kd-\tfrac{1}{2})/(\kcb-\tf
 \end{theorem}
 
 \begin{proof}
-By unitary covariance $\Lcal_{U\sigma U^*}(X)=U\Lcal_\sigma(U^*XU)U^*$, we may assume $\sigma=\diag(\pi_0,\dots,\pi_{N-1})$, so $\Lcal_\sigma=\Lcal_{R,\gamma}$ with $r_{ij}=\pi_j$ ($i\neq j$) and $\gamma_i=\pi_i$. Then $d_w=1-\pi_w$ and $\rho_m=\pi_m(1-\pi_m)$. Substituting into~\eqref{eq:psi_phi} yields a striking cancellation of $\pi_w$ and $\pi_m^2$:
+By unitary covariance, $\Lcal_{U\sigma U^*}(X)=U\Lcal_\sigma(U^*XU)U^*$, we may diagonalize $\sigma=\diag(\pi_0,\dots,\pi_{N-1})$, so $\Lcal_\sigma=\Lcal_{R,\gamma}$ with $r_{ij}=\pi_j$ ($i\neq j$) and $\gamma_i=\pi_i$. Then $d_w=1-\pi_w$ and $\rho_m=\pi_m(1-\pi_m)$. Substituting into~\eqref{eq:psi_phi} yields a striking cancellation of $\pi_w$ and $\pi_m^2$:
 \begin{align*}
 \psi_m^{(w)}(\kappa) &\;=\; \pi_m(1-\pi_m)+\pi_m\big(\pi_m+2\pi_w+2(1-\pi_w)-2\kappa\big) \;=\; \pi_m(3-2\kappa), \\
 \phi_w(\kappa) &\;=\; \pi_w(3-2\pi_w-2\kappa).
@@ -358,10 +358,10 @@ Equip $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ ($0<\beta\le\alpha$) with uniform loca
 \begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
 \item \textbf{$W(B_3)$ Schur Orthogonality and $Q_{\mathrm{vec}}(L)$ Immunity:} At every root $w$, the quantum rank-$1$ vector $u^{(w)}$ is $W(B_3)$-invariant and therefore projects \emph{exclusively} onto the $1$D trivial $2\times 2$ block $Q_{\mathrm{triv}}(w)$. Consequently, the $3$D vector block $Q_{\mathrm{vec}}(L)$ (as well as $L_1,L_3,S_2$) is \emph{identically independent of $\gamma\in[0,\infty]$} at $\kappa=0$: its phase boundary $P_{\mathrm{vec}}(\alpha,\beta)=0$ is intrinsically classical and cannot be healed by any local pure dephasing.
 \item \textbf{Exact Classical Positivity Equivalence:} In the classical Zeno limit $\gamma\to\infty$ ($\theta_w=0$), the short-shell trivial block has strictly positive trace and determinant
-\begin{equation}\label{eq:detQtriv_cl}
-\Tr Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) \;=\; \frac{12\alpha^2\beta^2+28\alpha^2\beta+24\alpha\beta^2+31\alpha\beta+36\alpha+24\beta+7}{4(\alpha\beta+1)} > 0, \qquad
-\det Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) \;=\; \frac{N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)}{4(\alpha\beta+1)},
-\end{equation}
+\begin{align}
+\Tr Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) &\;=\; \frac{12\alpha^2\beta^2+28\alpha^2\beta+24\alpha\beta^2+31\alpha\beta+36\alpha+24\beta+7}{4(\alpha\beta+1)} \;>\; 0, \notag\\
+\det Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) &\;=\; \frac{N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)}{4(\alpha\beta+1)}, \label{eq:detQtriv_cl}
+\end{align}
 where $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)=-12\alpha^3\beta^2+36\alpha^2\beta^3+84\alpha^2\beta^2+49\alpha^2\beta+36\alpha\beta^3+93\alpha\beta^2+108\alpha\beta+63\alpha+36\beta^2+21\beta$. Because $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$ forces $\alpha<2\beta+\tfrac{6}{5}<3\beta+7$, $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)>0$ holds \emph{unconditionally everywhere $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$}. Hence across the entire half-plane $0<\beta\le\alpha$,
 \begin{equation}\label{eq:wf4_cl_equiv}
 \kcl\!\big(G_{\mathrm{RG}}(F_4;\alpha,\beta)\big) > 0 \quad\Longleftrightarrow\quad P_{\mathrm{vec}}(\alpha,\beta) > 0.
