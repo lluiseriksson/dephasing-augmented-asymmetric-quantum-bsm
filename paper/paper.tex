@@ -212,7 +212,11 @@ Let $N\ge 2$ and let $\sigma\in\Dcal_+(M_N(\Cbb))$ be \emph{any} full-rank densi
 \begin{equation}\label{eq:lsigma_hier}
 \frac{1}{2} \;<\; \kcb(\Lcal_\sigma) \;<\; \kd(\Lcal_\sigma) \;<\; \kcl(\Lcal_\sigma).
 \end{equation}
-\item \textbf{Explicit Entangled Saturation Witness:} In the eigenbasis of $\sigma$, for every $a\in\{0,\dots,N-1\}$ the ancilla-assisted operator $X^{(a)}:=\sum_{b=0}^{N-1}\pi_b^{-1}E_{ab}\otimes|e_0\rangle\langle e_b|\in M_N(M_N(\Cbb))$ evaluated on $|\Phi\rangle=\sum_{j=0}^{N-1}|e_j\rangle\otimes|e_j\rangle$ saturates the expectation identity $\langle\Phi,\Gamma_2^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})\Phi\rangle=\kcb(\Lcal_\sigma)\langle\Phi,\Gamma^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})\Phi\rangle$ (equivalently $|\Phi\rangle\in\ker((\Gamma_2-\kcb\Gamma)(X^{(a)},X^{(a)}))$) simultaneously across all $N$ blocks. Meanwhile, $\kd(\Lcal_\sigma)$ is saturated at $d=1$ by $Y=|e_j\rangle\langle e_{\min}|$ ($j\neq\min$).
+\item \textbf{Explicit Entangled Saturation Witness:} In the eigenbasis of $\sigma$, for every $a\in\{0,\dots,N-1\}$ the ancilla-assisted operator $X^{(a)}:=\sum_{b=0}^{N-1}\pi_b^{-1}E_{ab}\otimes|e_0\rangle\langle e_b|\in M_N(M_N(\Cbb))$ evaluated on $|\Phi\rangle=\sum_{j=0}^{N-1}|e_j\rangle\otimes|e_j\rangle$ saturates the expectation identity
+\[
+\big\langle\Phi,\Gamma_2^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})\Phi\big\rangle \;=\; \kcb(\Lcal_\sigma)\big\langle\Phi,\Gamma^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})\Phi\big\rangle
+\]
+(equivalently $|\Phi\rangle\in\ker((\Gamma_2-\kcb\Gamma)(X^{(a)},X^{(a)}))$) simultaneously across all $N$ blocks. Meanwhile, $\kd(\Lcal_\sigma)$ is saturated at $d=1$ by $Y=|e_j\rangle\langle e_{\min}|$ ($j\neq\min$).
 \item \textbf{Unique Tracial Maximum, $O(N)$ Ancilla Drop, and Exact Infimum $+\tfrac{1}{2}$:} Over $\Dcal_+(M_N(\Cbb))$, $\kcb(\Lcal_\sigma)$ is uniquely maximized at $\sigma=I/N$ with
 \[
 \kcb(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N^2} \;<\; \kd(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N+1} \;<\; \kcl(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N},
@@ -353,8 +357,9 @@ On the $48$-root self-dual $W(F_4)$ renormalization-group coupling bridge $G_{\m
 Equip $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ ($0<\beta\le\alpha$) with uniform local pure dephasing $\gamma_i=\gamma\ge 0$ on all $48$ roots.
 \begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
 \item \textbf{$W(B_3)$ Schur Orthogonality and $Q_{\mathrm{vec}}(L)$ Immunity:} At every root $w$, the quantum rank-$1$ vector $u^{(w)}$ is $W(B_3)$-invariant and therefore projects \emph{exclusively} onto the $1$D trivial $2\times 2$ block $Q_{\mathrm{triv}}(w)$. Consequently, the $3$D vector block $Q_{\mathrm{vec}}(L)$ (as well as $L_1,L_3,S_2$) is \emph{identically independent of $\gamma\in[0,\infty]$} at $\kappa=0$: its phase boundary $P_{\mathrm{vec}}(\alpha,\beta)=0$ is intrinsically classical and cannot be healed by any local pure dephasing.
-\item \textbf{Exact Classical Positivity Equivalence:} In the classical Zeno limit $\gamma\to\infty$ ($\theta_w=0$), the short-shell trivial block has strictly positive trace $\Tr Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha)=\tfrac{12\alpha^2\beta^2+28\alpha^2\beta+24\alpha\beta^2+31\alpha\beta+36\alpha+24\beta+7}{4(\alpha\beta+1)}>0$ and determinant
+\item \textbf{Exact Classical Positivity Equivalence:} In the classical Zeno limit $\gamma\to\infty$ ($\theta_w=0$), the short-shell trivial block has strictly positive trace and determinant
 \begin{equation}\label{eq:detQtriv_cl}
+\Tr Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) \;=\; \frac{12\alpha^2\beta^2+28\alpha^2\beta+24\alpha\beta^2+31\alpha\beta+36\alpha+24\beta+7}{4(\alpha\beta+1)} > 0, \qquad
 \det Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) \;=\; \frac{N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)}{4(\alpha\beta+1)},
 \end{equation}
 where $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)=-12\alpha^3\beta^2+36\alpha^2\beta^3+84\alpha^2\beta^2+49\alpha^2\beta+36\alpha\beta^3+93\alpha\beta^2+108\alpha\beta+63\alpha+36\beta^2+21\beta$. Because $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$ forces $\alpha<2\beta+\tfrac{6}{5}<3\beta+7$, $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)>0$ holds \emph{unconditionally everywhere $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$}. Hence across the entire half-plane $0<\beta\le\alpha$,
