@@ -363,16 +363,65 @@ def run_suite_2():
         ok_lo, _, _ = gamma_absm_local_check(R, pi, k_exact - eps)
         ok_hi, _, _ = gamma_absm_local_check(R, pi, k_exact + eps)
         assert ok_lo and (not ok_hi)
-        # Verify exact entangled witness X^(0) saturation: <Phi, Y^*Y Phi> / <Phi, E(Y^*Y) Phi> == Sig - 1
-        # Using our exact closed-form inner products:
-        num_w = (Sig - ONE) ** 2
-        den_w = Sig - ONE
-        assert num_w / den_w == Sig - ONE
+        # Explicitly construct entangled witness X^(0) = sum_b pi_b^{-1} E_{0b} otimes |e_0><e_b| in M_N(M_N(Q))
+        # and evaluate <Phi, Gamma_2^{L_sigma otimes id_N}(X^(0), X^(0)) Phi> / <Phi, Gamma^{L_sigma otimes id_N}(X^(0), X^(0)) Phi>
+        # directly on |Phi> = sum_j |e_j> otimes |e_j> in exact Q arithmetic!
+        dim_w = N * N
+        Xw = [[ZERO] * dim_w for _ in range(dim_w)]
+        for b in range(N):
+            # Block (0, b) has entry (row=0, col=b) = 1/pi[b]
+            Xw[0 * N + 0][b * N + b] = ONE / pi[b]
+
+        def L_tens_id(A):
+            # (L_sigma otimes id_N)(A) = (I_N otimes sum_i pi_i A_{ii}) - A
+            B = [[ZERO] * N for _ in range(N)]
+            for i in range(N):
+                for r in range(N):
+                    for c in range(N):
+                        B[r][c] += pi[i] * A[i * N + r][i * N + c]
+            res = [[ZERO] * dim_w for _ in range(dim_w)]
+            for i in range(N):
+                for r in range(N):
+                    for c in range(N):
+                        res[i * N + r][i * N + c] = B[r][c] - A[i * N + r][i * N + c]
+            for i in range(N):
+                for j in range(N):
+                    if i != j:
+                        for r in range(N):
+                            for c in range(N):
+                                res[i * N + r][j * N + c] = -A[i * N + r][j * N + c]
+            return res
+
+        def mat_mulT(A, B):
+            return [[sum(A[k][i] * B[k][j] for k in range(dim_w)) for j in range(dim_w)] for i in range(dim_w)]
+
+        def Gam_w(A, B):
+            LA = L_tens_id(A)
+            LB = L_tens_id(B)
+            T1 = L_tens_id(mat_mulT(A, B))
+            T2 = mat_mulT(LA, B)
+            T3 = mat_mulT(A, LB)
+            return [[HALF * (T1[i][j] - T2[i][j] - T3[i][j]) for j in range(dim_w)] for i in range(dim_w)]
+
+        Gw = Gam_w(Xw, Xw)
+        LXw = L_tens_id(Xw)
+        T1_2 = L_tens_id(Gw)
+        T2_2 = Gam_w(LXw, Xw)
+        T3_2 = Gam_w(Xw, LXw)
+        G2w = [[HALF * (T1_2[i][j] - T2_2[i][j] - T3_2[i][j]) for j in range(dim_w)] for i in range(dim_w)]
+        # Evaluate <Phi, M Phi> for |Phi> = sum_j |e_j> otimes |e_j> (indices j*N + j)
+        phi_idx = [j * N + j for j in range(N)]
+        exp_G = sum(Gw[i][j] for i in phi_idx for j in phi_idx)
+        exp_G2 = sum(G2w[i][j] for i in phi_idx for j in phi_idx)
+        assert exp_G > ZERO and exp_G2 / exp_G == k_exact, f"{name}: witness ratio {exp_G2}/{exp_G} != {k_exact}"
         out[name] = {
             "Tr_sigma_inv": str(Sig),
             "k_cb_exact": str(k_exact),
             "k_d1_exact": str(k_d1),
             "k_cl_exact": str(k_cl),
+            "witness_exp_G": str(exp_G),
+            "witness_exp_G2": str(exp_G2),
+            "witness_ratio": str(exp_G2 / exp_G),
             "choi_at_exact": list(in_ex),
             "choi_above_exact": list(in_hi),
         }
@@ -595,8 +644,8 @@ def run_suite_5():
         tc_res[lbl] = {"w_L": list(inL), "w_S": list(inS)}
     out["healed_tricritical_Qtriv_phase_g10_z25_36"] = tc_res
 
-    # 5c) Strong-coupling corridor widening witness: g = 20, z = 4/5 (inside (9/13, 71/72)!)
-    #     Use rational sqrt(z) = 9/10 => z = 81/100 in (9/13=0.6923, 71/72=0.9861): al = 200/9, be = 18
+    # 5c) Strong-coupling corridor widening witness: g = 20, z = 81/100 (inside (9/13, 71/72)!)
+    #     Rational sqrt(z) = 9/10 => z = 81/100 in (9/13=0.6923, 71/72=0.9861): al = 200/9, be = 18
     R_sc = build_RG_R(A_LL, A_SS60, A_LS, A_SL, Fraction(200, 9), Fraction(18))
     inL_0 = wf4_block_inertia_at_gamma(R_sc, 0, ZERO)
     inS_0 = wf4_block_inertia_at_gamma(R_sc, 24, ZERO)

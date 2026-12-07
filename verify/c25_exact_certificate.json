@@ -1,7 +1,7 @@
 {
   "arr_id": "ARR-2026-6S8P655C6N8GM9P2",
   "cycle": 25,
-  "master_sha256": "4a3e41fcf90bb2714238a3e264897b825c44fd893304bdbf587bf276c74f69e6",
+  "master_sha256": "55f8dadcb421ffc8bac9d4aa3008b05e2b238f93ca0598da225c375aedcff6cf",
   "suite_1_gamma_absm_choi_and_zeno": {
     "asym_N3_nonunif_local": {
       "absm_hi": false,
@@ -109,7 +109,10 @@
       ],
       "k_cb_exact": "11/16",
       "k_cl_exact": "3/4",
-      "k_d1_exact": "7/10"
+      "k_d1_exact": "7/10",
+      "witness_exp_G": "104/9",
+      "witness_exp_G2": "143/18",
+      "witness_ratio": "11/16"
     },
     "N2_9_1": {
       "Tr_sigma_inv": "100/9",
@@ -125,7 +128,10 @@
       ],
       "k_cb_exact": "59/100",
       "k_cl_exact": "3/5",
-      "k_d1_exact": "13/22"
+      "k_d1_exact": "13/22",
+      "witness_exp_G": "4550/81",
+      "witness_exp_G2": "5369/162",
+      "witness_ratio": "59/100"
     },
     "N2_unif": {
       "Tr_sigma_inv": "4",
@@ -141,7 +147,10 @@
       ],
       "k_cb_exact": "3/4",
       "k_cl_exact": "1",
-      "k_d1_exact": "5/6"
+      "k_d1_exact": "5/6",
+      "witness_exp_G": "6",
+      "witness_exp_G2": "9/2",
+      "witness_ratio": "3/4"
     },
     "N3_6_3_1": {
       "Tr_sigma_inv": "15",
@@ -157,7 +166,10 @@
       ],
       "k_cb_exact": "17/30",
       "k_cl_exact": "3/5",
-      "k_d1_exact": "13/22"
+      "k_d1_exact": "13/22",
+      "witness_exp_G": "105",
+      "witness_exp_G2": "119/2",
+      "witness_ratio": "17/30"
     },
     "N3_90_9_1": {
       "Tr_sigma_inv": "1010/9",
@@ -173,7 +185,10 @@
       ],
       "k_cb_exact": "257/505",
       "k_cl_exact": "51/100",
-      "k_d1_exact": "103/202"
+      "k_d1_exact": "103/202",
+      "witness_exp_G": "505505/81",
+      "witness_exp_G2": "257257/81",
+      "witness_ratio": "257/505"
     },
     "N3_unif": {
       "Tr_sigma_inv": "9",
@@ -189,7 +204,10 @@
       ],
       "k_cb_exact": "11/18",
       "k_cl_exact": "5/6",
-      "k_d1_exact": "3/4"
+      "k_d1_exact": "3/4",
+      "witness_exp_G": "36",
+      "witness_exp_G2": "22",
+      "witness_ratio": "11/18"
     },
     "N4_50_30_15_5": {
       "Tr_sigma_inv": "32",
@@ -205,7 +223,10 @@
       ],
       "k_cb_exact": "17/32",
       "k_cl_exact": "11/20",
-      "k_d1_exact": "23/42"
+      "k_d1_exact": "23/42",
+      "witness_exp_G": "496",
+      "witness_exp_G2": "527/2",
+      "witness_ratio": "17/32"
     },
     "N4_unif": {
       "Tr_sigma_inv": "16",
@@ -221,7 +242,10 @@
       ],
       "k_cb_exact": "9/16",
       "k_cl_exact": "3/4",
-      "k_d1_exact": "7/10"
+      "k_d1_exact": "7/10",
+      "witness_exp_G": "120",
+      "witness_exp_G2": "135/2",
+      "witness_ratio": "9/16"
     }
   },
   "suite_3_thermal_qubit_dip_and_KN_healing": {

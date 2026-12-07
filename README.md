@@ -25,4 +25,4 @@ lean -DwarningAsError=true lean/DephasingAugmentedAsymmetricBsm.lean
 python3 verify/verify_zero_float.py
 ```
 
-Canonical Layer-2 digest: `master_sha256 = 4a3e41fcf90bb2714238a3e264897b825c44fd893304bdbf587bf276c74f69e6`.
+Canonical Layer-2 digest: `master_sha256 = 55f8dadcb421ffc8bac9d4aa3008b05e2b238f93ca0598da225c375aedcff6cf`.

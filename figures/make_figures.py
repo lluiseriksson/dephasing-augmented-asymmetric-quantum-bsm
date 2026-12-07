@@ -92,7 +92,7 @@ def make_fig1():
 
     ax2.set_xlim(0.0, 2.2)
     ax2.set_ylim(0.0, 0.96)
-    ax2.set_xlabel(r"Proportional pure-dephasing strength $\gamma$ ($g_i = \gamma\pi_i$)")
+    ax2.set_xlabel(r"Proportional pure-dephasing strength $\gamma$ ($\gamma_i = \gamma\pi_i$)")
     ax2.set_ylabel(r"Complete curvature $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_{K_2(\pi;\gamma)})$")
     ax2.set_title(r"(b) Thermal Qubit Anti-Zeno Dephasing-Dip Paradox ($K_2(\pi;\gamma)$)")
     ax2.grid(True, alpha=0.25)
@@ -189,7 +189,7 @@ def make_fig2():
     # Shade healed purely-quantum tricritical wedge between z_vec and z_triv_0 for g > g_x
     mask_heal = (~np.isnan(z_triv_0)) & (z_triv_0 > z_vec)
     ax2.fill_between(g_grid[mask_heal], z_vec[mask_heal], z_triv_0[mask_heal],
-                     color="#1f77b4", alpha=0.18, label=r"Healed quantum wedge ($27\times$ widening)")
+                     color="#1f77b4", alpha=0.18, label=r"Healed quantum wedge ($26.89\times$ widening)")
     ax2.fill_between(g_grid, 0.0, z_vec, color="#d62728", alpha=0.09)
 
     ax2.axhline(9/13, color="#d62728", lw=0.8, ls=":")

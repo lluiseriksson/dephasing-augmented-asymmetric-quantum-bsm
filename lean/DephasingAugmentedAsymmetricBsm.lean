@@ -80,34 +80,41 @@ theorem thm02_sherman_morrison_healing_monotonicity
   have hrew : Ns * (Ds + phi2 * Ns) - Ns * (Ds + phi1 * Ns) = Ns * ((phi2 - phi1) * Ns) := by grind
   omega
 
-/-- Theorem 03 (Quantitative O(gamma^{-2}) Zeno Decay of Quantum Reciprocity Penalty):
-    For uniform local dephasing `g > 0`, `rw >= 0`, `rm >= 0`, `N >= 2`, and any `kap <= dw`,
-    we have `psi_m(kap) >= 3*g^2` and `phi_w(kap) >= g^2`, hence:
-    `theta_w(g; kap) = (N-1) / (psi + (N-1)*phi) <= (N-1) / ((N+2)*g^2) < 1 / g^2`
-    (proved in exact cleared integer form `(N + 2)*(g*g) <= psi + (N - 1)*phi`). -/
+/-- Theorem 03 (Quantitative O(gamma_min^{-2}) Zeno Decay for Arbitrary Non-Uniform Local Dephasing):
+    For ANY non-uniform local dephasing rates `gm, gw >= gmin > 0` (`rw >= 0`, `rm >= 0`, `N >= 2`)
+    and ANY `kap` (including `kap > dw`!) with `4 * (kap - dw) <= gmin` (cleared: `4 * kap <= 4 * dw + gmin`),
+    we have `2 * psi >= 5 * gmin^2 > 0` and `2 * phi >= gmin^2 > 0`.
+    Consequently, for `psi_min = (5/2)*gmin^2` and `phi >= (1/2)*gmin^2`,
+    `theta_w(R, gamma; kap) < 1 / phi <= 2 / gmin^2 = O(gmin^{-2}) -> 0` unconditionally
+    for all `kap <= k_cl(R)` once `gmin >= 4 * max_w (k_cl(R) - dw)_+`! -/
 theorem thm03_zeno_inverse_square_decay
-    (rw rm dw g kap N : Int)
-    (hrw : 0 ≤ rw) (hrm : 0 ≤ rm) (hg : 0 < g) (hN : 2 ≤ N) (hkap : kap ≤ dw) :
-    let psi := rm + g * (3 * g + 2 * dw - 2 * kap)
-    let phi := rw + g * (g + 2 * dw - 2 * kap)
-    0 < psi + (N - 1) * phi ∧ (N + 2) * (g * g) ≤ psi + (N - 1) * phi := by
-  have hd : 0 ≤ 2 * dw - 2 * kap := by omega
-  have hgd : 0 ≤ g * (2 * dw - 2 * kap) := int_mul_nonneg (by omega) hd
-  have hg2 : 0 < g * g := int_mul_pos hg hg
-  have hpsi : 3 * (g * g) ≤ rm + g * (3 * g + 2 * dw - 2 * kap) := by
-    have hrew : g * (3 * g + 2 * dw - 2 * kap) = 3 * (g * g) + g * (2 * dw - 2 * kap) := by grind
+    (rw rm dw gm gw gmin kap : Int)
+    (hrw : 0 ≤ rw) (hrm : 0 ≤ rm) (hgmin : 0 < gmin) (hgm : gmin ≤ gm) (hgw : gmin ≤ gw)
+    (hkap : 4 * kap ≤ 4 * dw + gmin) :
+    let psi := rm + gm * (gm + 2 * gw + 2 * dw - 2 * kap)
+    let phi := rw + gw * (gw + 2 * dw - 2 * kap)
+    5 * (gmin * gmin) ≤ 2 * psi ∧ gmin * gmin ≤ 2 * phi ∧ 0 < 2 * psi ∧ 0 < 2 * phi := by
+  have hg2 : 0 < gmin * gmin := int_mul_pos hgmin hgmin
+  have h1 : 5 * gmin ≤ 2 * (gm + 2 * gw + 2 * dw - 2 * kap) := by omega
+  have h2 : gmin ≤ 2 * (gw + 2 * dw - 2 * kap) := by omega
+  have hmul1 : 5 * (gmin * gmin) ≤ gm * (2 * (gm + 2 * gw + 2 * dw - 2 * kap)) := by
+    have ha : 0 ≤ (gm - gmin) * (5 * gmin) := int_mul_nonneg (by omega) (by omega)
+    have hb : 0 ≤ gm * (2 * (gm + 2 * gw + 2 * dw - 2 * kap) - 5 * gmin) :=
+      int_mul_nonneg (by omega) (by omega)
+    have hrew : gm * (2 * (gm + 2 * gw + 2 * dw - 2 * kap)) - 5 * (gmin * gmin) =
+        (gm - gmin) * (5 * gmin) + gm * (2 * (gm + 2 * gw + 2 * dw - 2 * kap) - 5 * gmin) := by grind
     omega
-  have hphi : g * g ≤ rw + g * (g + 2 * dw - 2 * kap) := by
-    have hrew : g * (g + 2 * dw - 2 * kap) = g * g + g * (2 * dw - 2 * kap) := by grind
+  have hmul2 : gmin * gmin ≤ gw * (2 * (gw + 2 * dw - 2 * kap)) := by
+    have ha : 0 ≤ (gw - gmin) * gmin := int_mul_nonneg (by omega) (by omega)
+    have hb : 0 ≤ gw * (2 * (gw + 2 * dw - 2 * kap) - gmin) := int_mul_nonneg (by omega) (by omega)
+    have hrew : gw * (2 * (gw + 2 * dw - 2 * kap)) - gmin * gmin =
+        (gw - gmin) * gmin + gw * (2 * (gw + 2 * dw - 2 * kap) - gmin) := by grind
     omega
-  have hmul : (N - 1) * (g * g) ≤ (N - 1) * (rw + g * (g + 2 * dw - 2 * kap)) := by
-    have := int_mul_nonneg (by omega : 0 ≤ N - 1) (by omega : 0 ≤ rw + g * (g + 2 * dw - 2 * kap) - g * g)
-    have hrew : (N - 1) * (rw + g * (g + 2 * dw - 2 * kap)) - (N - 1) * (g * g) =
-        (N - 1) * (rw + g * (g + 2 * dw - 2 * kap) - g * g) := by grind
-    omega
-  have hpos : 0 < (N + 2) * (g * g) := int_mul_pos (by omega) hg2
-  have hcomb : (N + 2) * (g * g) = 3 * (g * g) + (N - 1) * (g * g) := by grind
-  exact ⟨by omega, by omega⟩
+  have hrew1 : 2 * (rm + gm * (gm + 2 * gw + 2 * dw - 2 * kap)) =
+      2 * rm + gm * (2 * (gm + 2 * gw + 2 * dw - 2 * kap)) := by grind
+  have hrew2 : 2 * (rw + gw * (gw + 2 * dw - 2 * kap)) =
+      2 * rw + gw * (2 * (gw + 2 * dw - 2 * kap)) := by grind
+  refine ⟨by omega, by omega, by omega, by omega⟩
 
 /-! ## Section 2: Exact Complete Curvature & Strict Ancilla-Drop Hierarchy of L_sigma -/
 
@@ -342,8 +349,8 @@ def qnCartanQuad (N2 n a b g : Int) : Int :=
   - n * a * b * ((N2 - 4) * b - N2 * a)
 
 /-- Theorem 17 (Uniform n-Independent O(1) Dephasing Healing of L_{Q_n}(a, b; g) for ALL n >= 3):
-    Although the dephasing-free critical ratio `(b/a)_c(n) = 2^{n-1}/(2^{n-1}-1) -> 1` collapses
-    exponentially with `n`, substituting the SINGLE n-independent uniform dephasing rate
+    Although the dephasing-free Cartan critical ratio `(b/a)_c(n) = 2^{n-2}/(2^{n-2}-1) = 2^n/(2^n-4) -> 1`
+    collapses exponentially with `n` (`n >= 3`), substituting the SINGLE n-independent uniform rate
       `g_unif = b*(b - a) / (2*(a + 3*b))`
     into `qnCartanQuad` (cleared by `4*(a + 3*b)^2`) yields a strictly positive sum for EVERY
     `n >= 3` (`N2 = 2^n >= 8`) and EVERY `b > a > 0`!
@@ -476,29 +483,52 @@ theorem thm21_wf4_classical_qtriv_dominated_by_qvec (alN beN d : Int)
     unfold wf4TrivClDetHom; grind
   omega
 
-/-- Theorem 22 (Unconditional Positivity of Classical Long-Shell Q_triv^cl(al, be) for ALL 0 < be <= al):
-    On the long shell `w_L`, `det(Q_triv^cl(al, be))` has unique negative monomial `-12*al^2*be^3`,
-    which pairs cleanly against `+36*al^3*be^2` via `al >= be > 0` (`12*al^2*be^2*(3*al - be) > 0`). -/
-theorem thm22_wf4_classical_qtriv_long_unconditional (al be : Int) (hbe : 0 < be) (hal : be ≤ al) :
-    0 < wf4TrivClDetNum be al := by
-  have halpos : 0 < al := by omega
-  have ha2 : 0 < al ^ 2 := by have := int_mul_pos halpos halpos; grind
-  have hb2 : 0 < be ^ 2 := by have := int_mul_pos hbe hbe; grind
-  have ha3 : 0 < al ^ 3 := by have := int_mul_pos ha2 halpos; grind
-  have hp1 : 0 < 12 * al ^ 2 * be ^ 2 * (3 * al - be) :=
-    int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha2) hb2) (by omega)
-  have hp2 : 0 < 84 * al ^ 2 * be ^ 2 := int_mul_pos (int_mul_pos (by omega) ha2) hb2
-  have hp3 : 0 < 49 * al * be ^ 2 := int_mul_pos (int_mul_pos (by omega) halpos) hb2
-  have hp4 : 0 < 36 * al ^ 3 * be := int_mul_pos (int_mul_pos (by omega) ha3) hbe
-  have hp5 : 0 < 93 * al ^ 2 * be := int_mul_pos (int_mul_pos (by omega) ha2) hbe
-  have hp6 : 0 < 108 * al * be := int_mul_pos (int_mul_pos (by omega) halpos) hbe
-  have hp7 : 0 < 63 * be + 36 * al ^ 2 + 21 * al := by omega
-  have hrew : wf4TrivClDetNum be al =
-      12 * al ^ 2 * be ^ 2 * (3 * al - be)
-      + 84 * al ^ 2 * be ^ 2 + 49 * al * be ^ 2 + 36 * al ^ 3 * be
-      + 93 * al ^ 2 * be + 108 * al * be + (63 * be + 36 * al ^ 2 + 21 * al) := by
-    unfold wf4TrivClDetNum; grind
-  omega
+/-- Homogenized trace numerator `4*(al*be+1)*Tr(Q_triv^cl(be, al)) * D^4` for rational `(alN/D, beN/D)`. -/
+def wf4TrivClTrHom (alN beN D : Int) : Int :=
+  12 * alN ^ 2 * beN ^ 2 + 28 * alN ^ 2 * beN * D + 24 * alN * beN ^ 2 * D
+  + 31 * alN * beN * D ^ 2 + 36 * alN * D ^ 3 + 24 * beN * D ^ 3 + 7 * D ^ 4
+
+/-- Theorem 22 (Unconditional Rational Positivity of Both Classical Long-Shell Q_triv^cl(al, be)
+    and Trace Tr(Q_triv^cl(be, al)) for ALL rational 0 < be <= al):
+    Proved fully homogenized over rational `(al, be) = (alN/D, beN/D)` (`D > 0`, `0 < beN <= alN`):
+    (1) `wf4TrivClDetHom beN alN D > 0` (pairing `-12*al^2*be^3` against `+36*al^3*be^2`);
+    (2) `wf4TrivClTrHom alN beN D > 0` (all 7 terms strictly positive, closing Sylvester `Q_triv^cl > 0`). -/
+theorem thm22_wf4_classical_qtriv_long_unconditional (alN beN D : Int)
+    (hD : 0 < D) (hbe : 0 < beN) (hal : beN ≤ alN) :
+    0 < wf4TrivClDetHom beN alN D ∧ 0 < wf4TrivClTrHom alN beN D := by
+  have halpos : 0 < alN := by omega
+  have ha2 : 0 < alN ^ 2 := by have := int_mul_pos halpos halpos; grind
+  have hb2 : 0 < beN ^ 2 := by have := int_mul_pos hbe hbe; grind
+  have ha3 : 0 < alN ^ 3 := by have := int_mul_pos ha2 halpos; grind
+  have hD2 : 0 < D ^ 2 := by have := int_mul_pos hD hD; grind
+  have hD3 : 0 < D ^ 3 := by have := int_mul_pos hD2 hD; grind
+  have hD4 : 0 < D ^ 4 := by have := int_mul_pos hD3 hD; grind
+  constructor
+  · have hp1 : 0 < 12 * alN ^ 2 * beN ^ 2 * (3 * alN - beN) :=
+      int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha2) hb2) (by omega)
+    have hp2 : 0 < 84 * alN ^ 2 * beN ^ 2 * D := int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha2) hb2) hD
+    have hp3 : 0 < 49 * alN * beN ^ 2 * D ^ 2 := int_mul_pos (int_mul_pos (int_mul_pos (by omega) halpos) hb2) hD2
+    have hp4 : 0 < 36 * alN ^ 3 * beN * D := int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha3) hbe) hD
+    have hp5 : 0 < 93 * alN ^ 2 * beN * D ^ 2 := int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha2) hbe) hD2
+    have hp6 : 0 < 108 * alN * beN * D ^ 3 := int_mul_pos (int_mul_pos (int_mul_pos (by omega) halpos) hbe) hD3
+    have hp7 : 0 < 63 * beN * D ^ 4 := int_mul_pos (int_mul_pos (by omega) hbe) hD4
+    have hp8 : 0 < 36 * alN ^ 2 * D ^ 3 := int_mul_pos (int_mul_pos (by omega) ha2) hD3
+    have hp9 : 0 < 21 * alN * D ^ 4 := int_mul_pos (int_mul_pos (by omega) halpos) hD4
+    have hrew : wf4TrivClDetHom beN alN D =
+        12 * alN ^ 2 * beN ^ 2 * (3 * alN - beN)
+        + 84 * alN ^ 2 * beN ^ 2 * D + 49 * alN * beN ^ 2 * D ^ 2 + 36 * alN ^ 3 * beN * D
+        + 93 * alN ^ 2 * beN * D ^ 2 + 108 * alN * beN * D ^ 3 + 63 * beN * D ^ 4
+        + 36 * alN ^ 2 * D ^ 3 + 21 * alN * D ^ 4 := by
+      unfold wf4TrivClDetHom; grind
+    omega
+  · have t1 : 0 < 12 * alN ^ 2 * beN ^ 2 := int_mul_pos (int_mul_pos (by omega) ha2) hb2
+    have t2 : 0 < 28 * alN ^ 2 * beN * D := int_mul_pos (int_mul_pos (int_mul_pos (by omega) ha2) hbe) hD
+    have t3 : 0 < 24 * alN * beN ^ 2 * D := int_mul_pos (int_mul_pos (int_mul_pos (by omega) halpos) hb2) hD
+    have t4 : 0 < 31 * alN * beN * D ^ 2 := int_mul_pos (int_mul_pos (int_mul_pos (by omega) halpos) hbe) hD2
+    have t5 : 0 < 36 * alN * D ^ 3 := int_mul_pos (int_mul_pos (by omega) halpos) hD3
+    have t6 : 0 < 24 * beN * D ^ 3 := int_mul_pos (int_mul_pos (by omega) hbe) hD3
+    have t7 : 0 < 7 * D ^ 4 := int_mul_pos (by omega) hD4
+    unfold wf4TrivClTrHom; omega
 
 /-- Exact quantum penalty coefficient `wf4TrivThCoeff(al, be)` multiplying `-th` in
     `4*(al*be+1)*det(Q_triv(be, al; th)) = wf4TrivClDetNum(al, be) - th * wf4TrivThCoeff(al, be)`. -/
