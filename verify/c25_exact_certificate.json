@@ -1,0 +1,570 @@
+{
+  "arr_id": "ARR-2026-6S8P655C6N8GM9P2",
+  "cycle": 25,
+  "master_sha256": "4a3e41fcf90bb2714238a3e264897b825c44fd893304bdbf587bf276c74f69e6",
+  "suite_1_gamma_absm_choi_and_zeno": {
+    "asym_N3_nonunif_local": {
+      "absm_hi": false,
+      "absm_lo": true,
+      "choi_hi": [
+        23,
+        1,
+        3
+      ],
+      "choi_lo": [
+        24,
+        0,
+        3
+      ],
+      "k_hi": "11/10",
+      "k_lo": "109/100"
+    },
+    "chiral_C3_p4_5_local": {
+      "absm_hi": false,
+      "absm_lo": true,
+      "choi_hi": [
+        21,
+        3,
+        3
+      ],
+      "choi_lo": [
+        24,
+        0,
+        3
+      ],
+      "k_hi": "19/25",
+      "k_lo": "3/4"
+    },
+    "collective_dephasing_H_0_1_3": {
+      "in_hi": [
+        23,
+        1,
+        3
+      ],
+      "in_lo": [
+        24,
+        0,
+        3
+      ]
+    },
+    "thermal_K3_6_3_1_gam_half": {
+      "absm_hi": false,
+      "absm_lo": true,
+      "choi_hi": [
+        23,
+        1,
+        3
+      ],
+      "choi_lo": [
+        24,
+        0,
+        3
+      ],
+      "k_hi": "203/500",
+      "k_lo": "81/200"
+    },
+    "unidirectional_C3_local": {
+      "absm_hi": false,
+      "absm_lo": true,
+      "choi_hi": [
+        21,
+        3,
+        3
+      ],
+      "choi_lo": [
+        21,
+        0,
+        6
+      ],
+      "k_hi": "1/100",
+      "k_lo": "0"
+    },
+    "zeno_classical_limit_K3": {
+      "g=1": {
+        "not_psd_at_kcl": true,
+        "psd_at": "59/100"
+      },
+      "g=10": {
+        "not_psd_at_kcl": true,
+        "psd_at": "599/1000"
+      },
+      "g=100": {
+        "not_psd_at_kcl": true,
+        "psd_at": "59999/100000"
+      }
+    }
+  },
+  "suite_2_exact_Lsigma_and_ancilla_drop": {
+    "N2_3_1": {
+      "Tr_sigma_inv": "16/3",
+      "choi_above_exact": [
+        4,
+        2,
+        2
+      ],
+      "choi_at_exact": [
+        4,
+        0,
+        4
+      ],
+      "k_cb_exact": "11/16",
+      "k_cl_exact": "3/4",
+      "k_d1_exact": "7/10"
+    },
+    "N2_9_1": {
+      "Tr_sigma_inv": "100/9",
+      "choi_above_exact": [
+        4,
+        2,
+        2
+      ],
+      "choi_at_exact": [
+        4,
+        0,
+        4
+      ],
+      "k_cb_exact": "59/100",
+      "k_cl_exact": "3/5",
+      "k_d1_exact": "13/22"
+    },
+    "N2_unif": {
+      "Tr_sigma_inv": "4",
+      "choi_above_exact": [
+        4,
+        2,
+        2
+      ],
+      "choi_at_exact": [
+        4,
+        0,
+        4
+      ],
+      "k_cb_exact": "3/4",
+      "k_cl_exact": "1",
+      "k_d1_exact": "5/6"
+    },
+    "N3_6_3_1": {
+      "Tr_sigma_inv": "15",
+      "choi_above_exact": [
+        21,
+        3,
+        3
+      ],
+      "choi_at_exact": [
+        21,
+        0,
+        6
+      ],
+      "k_cb_exact": "17/30",
+      "k_cl_exact": "3/5",
+      "k_d1_exact": "13/22"
+    },
+    "N3_90_9_1": {
+      "Tr_sigma_inv": "1010/9",
+      "choi_above_exact": [
+        21,
+        3,
+        3
+      ],
+      "choi_at_exact": [
+        21,
+        0,
+        6
+      ],
+      "k_cb_exact": "257/505",
+      "k_cl_exact": "51/100",
+      "k_d1_exact": "103/202"
+    },
+    "N3_unif": {
+      "Tr_sigma_inv": "9",
+      "choi_above_exact": [
+        21,
+        3,
+        3
+      ],
+      "choi_at_exact": [
+        21,
+        0,
+        6
+      ],
+      "k_cb_exact": "11/18",
+      "k_cl_exact": "5/6",
+      "k_d1_exact": "3/4"
+    },
+    "N4_50_30_15_5": {
+      "Tr_sigma_inv": "32",
+      "choi_above_exact": [
+        56,
+        4,
+        4
+      ],
+      "choi_at_exact": [
+        56,
+        0,
+        8
+      ],
+      "k_cb_exact": "17/32",
+      "k_cl_exact": "11/20",
+      "k_d1_exact": "23/42"
+    },
+    "N4_unif": {
+      "Tr_sigma_inv": "16",
+      "choi_above_exact": [
+        56,
+        4,
+        4
+      ],
+      "choi_at_exact": [
+        56,
+        0,
+        8
+      ],
+      "k_cb_exact": "9/16",
+      "k_cl_exact": "3/4",
+      "k_d1_exact": "7/10"
+    }
+  },
+  "suite_3_thermal_qubit_dip_and_KN_healing": {
+    "K3_hierarchical_healing_p3_4": {
+      "g=0.08_psd_at_0": false,
+      "g=0.09_psd_at_0": true,
+      "g=0_psd_at_0": false
+    },
+    "thermal_qubit_anti_zeno_dip": {
+      "g=0_const_half": {
+        "g": "0",
+        "in_hi": [
+          2,
+          4,
+          2
+        ],
+        "in_lo": [
+          2,
+          0,
+          6
+        ],
+        "k_hi": "501/1000",
+        "k_lo": "1/2"
+      },
+      "g=1_2_RECROSS_HALF": {
+        "g": "1/2",
+        "in_hi": [
+          5,
+          1,
+          2
+        ],
+        "in_lo": [
+          5,
+          0,
+          3
+        ],
+        "k_hi": "501/1000",
+        "k_lo": "1/2"
+      },
+      "g=1_4_BELOW_HALF": {
+        "g": "1/4",
+        "in_hi": [
+          5,
+          1,
+          2
+        ],
+        "in_lo": [
+          6,
+          0,
+          2
+        ],
+        "k_hi": "109/250",
+        "k_lo": "217/500"
+      },
+      "g=1_Lsigma_11_16": {
+        "g": "1",
+        "in_hi": [
+          4,
+          2,
+          2
+        ],
+        "in_lo": [
+          4,
+          0,
+          4
+        ],
+        "k_hi": "1377/2000",
+        "k_lo": "11/16"
+      },
+      "p=99_100_g=8_100_deep_dip": {
+        "in_hi_0.087": [
+          5,
+          1,
+          2
+        ],
+        "in_lo_0.086": [
+          6,
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "suite_4_hypercube_healing_and_chiral_rigidity": {
+    "Q2_1_7_full_64x64_choi": {
+      "g=0_neg1": {
+        "g": "0",
+        "in_hi": [
+          58,
+          2,
+          4
+        ],
+        "in_lo": [
+          58,
+          0,
+          6
+        ],
+        "k_lo": "-1"
+      },
+      "g=1_2_EXACT_HEAL": {
+        "g": "1/2",
+        "in_hi": [
+          58,
+          2,
+          4
+        ],
+        "in_lo": [
+          58,
+          0,
+          6
+        ],
+        "k_lo": "0"
+      },
+      "g=1_4_neg_half": {
+        "g": "1/4",
+        "in_hi": [
+          58,
+          2,
+          4
+        ],
+        "in_lo": [
+          58,
+          0,
+          6
+        ],
+        "k_lo": "-1/2"
+      },
+      "g=1_pos1": {
+        "g": "1",
+        "in_hi": [
+          58,
+          2,
+          4
+        ],
+        "in_lo": [
+          58,
+          0,
+          6
+        ],
+        "k_lo": "1"
+      }
+    },
+    "Qn_all_k_healing": {
+      "Q_3(1,3)": {
+        "g_hi": "739/10000",
+        "g_lo": "369/5000",
+        "g_unif_O1": "3/10",
+        "psd_hi": true,
+        "psd_lo": false,
+        "psd_unif": true
+      },
+      "Q_4(1,3)": {
+        "g_hi": "1829/10000",
+        "g_lo": "457/2500",
+        "g_unif_O1": "3/10",
+        "psd_hi": true,
+        "psd_lo": false,
+        "psd_unif": true
+      }
+    },
+    "chiral_flatness_rigidity": {
+      "C_5_p=1/2": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      },
+      "C_5_p=4/5": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      },
+      "C_6_p=1/2": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      },
+      "C_6_p=4/5": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      },
+      "C_7_p=1/2": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      },
+      "C_7_p=4/5": {
+        "classical_inertia": [
+          1,
+          0,
+          1
+        ],
+        "g=5_psd_0": true,
+        "g=5_psd_pos": false
+      }
+    }
+  },
+  "suite_5_wf4_selective_dephasing_healing": {
+    "healed_tricritical_Qtriv_phase_g10_z25_36": {
+      "g=0": {
+        "w_L": [
+          14,
+          0,
+          0
+        ],
+        "w_S": [
+          13,
+          1,
+          0
+        ]
+      },
+      "g=7069_10000_below": {
+        "w_L": [
+          14,
+          0,
+          0
+        ],
+        "w_S": [
+          13,
+          1,
+          0
+        ]
+      },
+      "g=7070_10000_HEALED": {
+        "w_L": [
+          14,
+          0,
+          0
+        ],
+        "w_S": [
+          14,
+          0,
+          0
+        ]
+      },
+      "g=inf_classical": {
+        "w_L": [
+          14,
+          0,
+          0
+        ],
+        "w_S": [
+          14,
+          0,
+          0
+        ]
+      }
+    },
+    "strong_coupling_corridor_widening_g20_z81_100": {
+      "g=0_L": [
+        14,
+        0,
+        0
+      ],
+      "g=0_S": [
+        13,
+        1,
+        0
+      ],
+      "g=inf_L": [
+        14,
+        0,
+        0
+      ],
+      "g=inf_S": [
+        14,
+        0,
+        0
+      ]
+    },
+    "unhealable_Qvec_phase_g27_10_z1_4": {
+      "g=0": {
+        "w_L": [
+          11,
+          3,
+          0
+        ],
+        "w_S": [
+          13,
+          1,
+          0
+        ]
+      },
+      "g=1": {
+        "w_L": [
+          11,
+          3,
+          0
+        ],
+        "w_S": [
+          14,
+          0,
+          0
+        ]
+      },
+      "g=10": {
+        "w_L": [
+          11,
+          3,
+          0
+        ],
+        "w_S": [
+          14,
+          0,
+          0
+        ]
+      },
+      "g=inf_classical": {
+        "w_L": [
+          11,
+          3,
+          0
+        ],
+        "w_S": [
+          14,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "suite_6_ast_audit": {
+    "status": "ZERO_FLOAT_AST_CLEAN",
+    "violations": 0
+  }
+}

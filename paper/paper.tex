@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\kcl}{\kappa_{\mathrm{BE}}^{\mathrm{cl}}}
+\newcommand{\kd}{\kappa_{\mathrm{BE}}^{(d=1)}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Zbb}{\mathbb{Z}}
+
+\title{\textbf{The Dephasing-Augmented Asymmetric Quantum Bochner--Sherman--Morrison Master Equation:}\\[4pt]
+\large Exact Curvature of Generalized Depolarizing Semigroups, the Thermal Qubit Anti-Zeno Dip, Quantum-to-Classical Zeno Interpolation, and $W(B_3)$-Selective Healing on the $W(F_4)$ RG Bridge}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Diagonal pure dephasing commutes with classical population dynamics on the Cartan algebra $\Dcal$ yet profoundly alters complete quantum Bakry--\'Emery Ricci curvature $\kcb(\Lcal)$. Extending the dephasing-free Asymmetric Bochner--Sherman--Morrison (ABSM) framework~\cite{ErikssonC24}, we establish the \emph{Universal Dephasing-Augmented Asymmetric Quantum BSM ($\gamma$-ABSM) Master Equation} for arbitrary directed finite-state Davies generators $\Lcal_{R,D}$ augmented by arbitrary collective or local diagonal pure dephasing, and derive five exact theorems:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Universal $\gamma$-ABSM Master Equation and Zeno Classical Limit (Theorem~\ref{thm:gabsm}):} For any directed rate matrix $R=(r_{ij})_{i,j\in V}$ ($r_{ij}\ge 0$, $r_{ii}=0$; no symmetry or detailed balance required) and any collective diagonal pure dephasing $D_{ij}=\tfrac{1}{2}\sum_\alpha(h_i^{(\alpha)}-h_j^{(\alpha)})^2\ge 0$, the canonical Cartan--coherence change of basis block-diagonalizes the $N^3\times N^3$ Choi matrix $\Mcal_\Gamma$ into $\diag(D_w, G_{\mathrm{deph}}^{(w)}(D))$ (the centered Euclidean Gram matrix of the dephasing jump operators) while leaving the rank-$1$ Cartan--coherence coupling $A'^{(w)}_{\mathrm{cross}}=\tfrac{1}{2}(r_{wj}r_{jw})\mathbf{1}^T$ completely invariant. For arbitrary local pure dephasing $H_i=\sqrt{\gamma_i}E_{ii}$ ($D_{ij}=\tfrac{\gamma_i+\gamma_j}{2}$), the coherence block retains exact diagonal-plus-rank-$1$ form at \emph{every} $\kappa$, yielding the $\kappa$-parametric Sherman--Morrison reciprocity penalty $\theta_w(R,\gamma;\kappa)=\frac{\sum_{m\neq w}\psi_m^{-1}}{1+\phi_w\sum_{m\neq w}\psi_m^{-1}}$ with $\psi_m^{(w)}(\kappa)=\rho_m+\gamma_m(\gamma_m+2\gamma_w+2d_w-2\kappa)$ and $\phi_w(\kappa)=\rho_w+\gamma_w(\gamma_w+2d_w-2\kappa)$, plus $N(N-1)^2$ shifted $1\times 1$ scalars $\kappa_{a,b,p}(R,D)=\kappa_{a,b,p}(R,0)+2D_{ab}$. As $\gamma_{\min}:=\min_i\gamma_i\to\infty$, $\theta_w=O(\gamma_{\min}^{-2})\to 0$, establishing the universal \emph{Quantum-to-Classical Zeno Curvature Interpolation Law} $\lim_{\gamma_{\min}\to\infty}\kcb(\Lcal_{R,\gamma})=\kcl(R)$.
+\item \textbf{Exact Complete Curvature and Strict Ancilla-Drop Hierarchy of $\Lcal_\sigma$ (Theorem~\ref{thm:lsigma}):} For \emph{every} $N\ge 2$ and \emph{every} full-rank density state $\sigma\in\Dcal_+(M_N(\Cbb))$, the generalized depolarizing semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ satisfies the exact closed-form laws
+\[
+\kcb(\Lcal_\sigma) = \frac{1}{2} + \frac{1}{\Tr(\sigma^{-1})}, \quad
+\kd(\Lcal_\sigma) = \frac{1}{2} + \frac{\lambda_{\min}(\sigma)}{1+\lambda_{\min}(\sigma)}, \quad
+\kcl(\Lcal_\sigma) = \frac{1}{2} + \lambda_{\min}(\sigma),
+\]
+obeying the universal strict three-level hierarchy $\tfrac{1}{2}<\kcb(\Lcal_\sigma)<\kd(\Lcal_\sigma)<\kcl(\Lcal_\sigma)$ across all $N\ge 2$ and all $\sigma\in\Dcal_+(M_N(\Cbb))$ (saturated by the explicit entangled witness $X^{(a)}=\sum_b\pi_b^{-1}E_{ab}\otimes|e_0\rangle\langle e_b|$ on $|\Phi\rangle=\sum_j|e_j\rangle\otimes|e_j\rangle$), with unique tracial maximum $\tfrac{1}{2}+\tfrac{1}{N^2}$ (an $O(N)$ ancilla drop from $\tfrac{1}{2}+\tfrac{1}{N+1}$) and exact infimum $+\tfrac{1}{2}$.
+\item \textbf{Thermal Qubit Anti-Zeno Dephasing-Dip Paradox and Hierarchical $K_N$ Healing (Theorem~\ref{thm:qubitdip}):} On a non-tracial thermal qubit $\Lcal_{K_2(\pi;\gamma)}$ ($\pi=(p,1-p)$, $p\in(\tfrac{1}{2},1)$, $g_i=\gamma\pi_i$), exact secular factorization $\det(A^{(0)}-\tfrac{1}{2}G^{(0)})=\tfrac{p(1-p)\gamma}{8}(\gamma-(2p-1))$ proves that adding pure dephasing $\gamma\in(0,2p-1)$ \emph{strictly degrades} curvature below $\tfrac{1}{2}$ before recrossing $\tfrac{1}{2}$ at $\gamma_0(p)=2p-1$. As $p\to 1^-$, AM--GM yields an asymptotic $100\%$ anti-Zeno collapse $\min_{\gamma>0}\kcb=\sqrt{\tfrac{2}{3}(1-p)}+O(1-p)\to 0^+$ at $\gamma^*\sim\sqrt{\tfrac{2}{3}(1-p)}$ (while staying strictly $>0$ for all $p,\gamma$). For $N\ge 3$, proportional dephasing heals the $-\tfrac{1}{2}$ hierarchical collapse above the $N$-independent threshold $\gamma_c^{\mathrm{hier}}(p)=\tfrac{p-1+\sqrt{(1-p)/(2p+1)}}{p}\in(0,\tfrac{1}{3}]$.
+\item \textbf{Uniform $O(1)$ Healing of Secularized Thermal Hypercubes and Chiral Flatness Rigidity (Theorem~\ref{thm:qn_heal}):} On secularized thermal hypercubes $\Lcal_{Q_n}(a,b;\gamma)$ ($b\ge a>0$), the ground-state block $k=0$ unconditionally dominates all Hamming weights $0\le k\le n$ for every $\gamma\ge 0$, and the single $n$-independent rate $\gamma_{\mathrm{unif}}=\tfrac{b(b-a)}{2(a+3b)}$ heals the Cartan collapse simultaneously for \emph{all} $n\ge 3$ (while $1\times 1$ coherence heals linearly at $\gamma_c^{\mathrm{coh}}=\max(0,\tfrac{b-(2n+1)a}{4})$). Conversely, chiral cycles $\vec{C}_n(p,1-p;\gamma)$ ($n\ge 5$) exhibit total flatness rigidity $\kcb\equiv 0$ for all $\gamma\ge 0$ and $p\in[0,1]$.
+\item \textbf{$W(B_3)$-Symmetry-Protected Selective Dephasing Healing on the Thermal $W(F_4)$ RG Bridge (Theorem~\ref{thm:wf4_heal}):} On $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$, $W(B_3)$ Schur orthogonality confines the quantum penalty strictly to the $1$D trivial irrep $Q_{\mathrm{triv}}$, leaving the $3$D vector irrep $Q_{\mathrm{vec}}(L)$ \emph{completely invariant} for all $\gamma\in[0,\infty]$. We prove $\kcl(G_{\mathrm{RG}}(F_4;\alpha,\beta))>0\iff P_{\mathrm{vec}}(\alpha,\beta)>0$ across $0<\beta\le\alpha$: the $Q_{\mathrm{vec}}(L)$ phase is intrinsically classical and unhealable by any local dephasing, whereas the strong-coupling tricritical $Q_{\mathrm{triv}}(S)$ phase ($g>g_\times\approx 4.48$) is purely quantum and heals completely above $\gamma_c^{\mathrm{triv}}(\alpha,\beta)$ (certified at $g=10, z=\tfrac{25}{36}$ in $(\tfrac{7069}{10000},\tfrac{7070}{10000})$), widening the strong-coupling corridor by $27\times$ from $(\tfrac{71}{72},\tfrac{72}{71})$ back to $(\tfrac{9}{13},\tfrac{13}{9})$.
+\end{enumerate}
+All results are dual-verified by $26$ standalone zero-Mathlib Lean~4.36.0 theorems (compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero custom axioms) and an AST-audited zero-float exact $\Qbb$ Python suite ($6/6$ suites, direct $N^3\times N^3$ rational Choi checks, and $14\times 14$ $LDL^T$ inertia certificates).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In~\cite{ErikssonC24}, we broke the infinite-temperature symmetric-rate barrier for complete quantum Bakry--\'Emery Ricci curvature $\kcb(\Lcal)$~\cite{BakryEmery1985,LiJungeLaRacuente2020,BrannanGaoJunge2022,WirthZhang2021,WirthZhang2023} by establishing the Universal Asymmetric / Non-Tracial Quantum Bochner--Sherman--Morrison (ABSM) Master Equation for dephasing-free diagonal-basis Davies generators $\Lcal_R$. That work uncovered a striking structural fragility: removing the $N$ diagonal pure-dephasing jump operators $\sqrt{\pi_i}E_{ii}$ from the generalized depolarizing semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ leaves the classical Markov chain on the diagonal Cartan algebra $\Dcal$ untouched ($\kcl=\tfrac{1}{2}+\pi_{\min}>\tfrac{1}{2}$), yet crashes $\kcb(\Lcal_{K_N(\pi)})$ all the way down to $-\tfrac{1}{2}$ for every $N\ge 3$. Similarly, lifting Bohr-frequency degeneracy into secularized edge-resolved hypercube jumps $\Lcal_{Q_n}(a,b)$ preserves $\kcl=\tfrac{3a+b}{2}>0$ while flipping $\kcb$ strictly negative for every $n\ge 2$, and thermal asymmetry on the self-dual $W(F_4)$ renormalization-group (RG) bridge~\cite{ErikssonC23,ErikssonC24} spawns a strong-coupling tricritical $Q_{\mathrm{triv}}(S)$ instability narrowing the positive corridor to $z\in(\tfrac{71}{72},\tfrac{72}{71})$.
+
+Three natural, fundamental questions immediately arise:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Exact Master Equation with Pure Dephasing:} How does the complete Choi operator $(\Mcal_\Gamma,\Mcal_{\Gamma_2})$ behave when arbitrary diagonal pure dephasing---local ($\sum_i \gamma_i (E_{ii}XE_{ii}-\tfrac{1}{2}\{E_{ii},X\})$) or collective ($\sum_\alpha (H_\alpha X H_\alpha - \tfrac{1}{2}\{H_\alpha^2,X\})$)---is added to an arbitrary directed Davies generator $\Lcal_R$?
+\item \emph{Exact Curvature of $\Lcal_\sigma$ and Anti-Zeno Monotonicity:} What is the \emph{exact} closed-form complete curvature $\kcb(\Lcal_\sigma)$ of the generalized depolarizing semigroup for arbitrary non-tracial full-rank $\sigma\in\Dcal_+(M_N(\Cbb))$, how much does ancilla stabilization drop it relative to $\kd(\Lcal_\sigma)$, and does adding pure dephasing always increase $\kcb$ monotonically?
+\item \emph{Minimal Dephasing Healing vs.\ Symmetry Protection:} What minimal dephasing rate $\gamma_c$ heals the negative-curvature phases of $\Lcal_{K_N(\pi)}$, $\Lcal_{Q_n}(a,b)$, chiral cycles $\vec{C}_n$, and the $W(F_4)$ thermal RG bridge? Can pure dephasing heal \emph{every} thermal instability, or are certain irreducible representations protected against dephasing?
+\end{enumerate}
+
+In this paper we answer all three questions completely and unexpectedly. First, we prove that adding arbitrary diagonal pure dephasing preserves the exact $N$-block orthogonal decomposition of the $N^3\times N^3$ Choi pair, and under local pure dephasing $\gamma_i\ge 0$ preserves exact diagonal-plus-rank-$1$ Sherman--Morrison solvability at every $\kappa$ (Theorem~\ref{thm:gabsm}), yielding the universal Quantum-to-Classical Zeno Interpolation Law $\lim_{\gamma_{\min}\to\infty}\kcb(\Lcal_{R,\gamma})=\kcl(R)$ with $O(\gamma_{\min}^{-2})$ rate. Second, substituting $\Lcal_\sigma$ into $\gamma$-ABSM solves $\kcb(\Lcal_\sigma)$ in one algebraic line for \emph{every} $N\ge 2$ and \emph{every} full-rank state $\sigma$, establishing the exact closed form $\kcb(\Lcal_\sigma)=\tfrac{1}{2}+\tfrac{1}{\Tr(\sigma^{-1})}$ and the universal strict three-level hierarchy $\tfrac{1}{2}<\kcb(\Lcal_\sigma)<\kd(\Lcal_\sigma)<\kcl(\Lcal_\sigma)$ (Theorem~\ref{thm:lsigma}). Third, we falsify naive dephasing monotonicity on the simplest open quantum system of all---a single thermal qubit $\Lcal_{K_2(\pi;\gamma)}$---uncovering an \emph{Anti-Zeno Dephasing-Dip Paradox} in which sub-critical dephasing $\gamma\in(0,2p-1)$ collapses curvature by asymptotically $100\%$ ($\sim\sqrt{\tfrac{2}{3}(1-p)}\to 0^+$) despite $\kcb\ge\tfrac{1}{2}$ at $\gamma\in\{0,1,\infty\}$ (Theorem~\ref{thm:qubitdip}). Fourth, we prove that a single $n$-independent $O(1)$ dephasing rate $\gamma_{\mathrm{unif}}=\tfrac{b(b-a)}{2(a+3b)}$ heals the Cartan collapse of $\Lcal_{Q_n}(a,b;\gamma)$ across all $n\ge 3$ simultaneously, while chiral cycles $\vec{C}_n$ ($n\ge 5$) remain rigidly flat for all $\gamma\ge 0$ (Theorem~\ref{thm:qn_heal}). Fifth, on the $W(F_4)$ thermal RG bridge, $W(B_3)$ Schur orthogonality produces a sharp representation-theoretic dichotomy: the $3$D vector phase $Q_{\mathrm{vec}}(L)$ is intrinsically classical and unhealable by any local dephasing, whereas the tricritical $1$D trivial phase $Q_{\mathrm{triv}}(S)$ is purely quantum and disappears completely under finite dephasing, widening the strong-coupling corridor $27\times$ (Theorem~\ref{thm:wf4_heal}). Table~\ref{tab:summary} summarizes all five exact laws.
+
+\begin{table}[t]
+\centering
+\caption{Summary of exact dephasing-augmented non-tracial complete Bakry--\'Emery curvature laws established in this paper (all verified in Lean~4.36.0 and AST-clean zero-float $\Qbb$ arithmetic).}\label{tab:summary}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{System / Regime} & \textbf{Exact Law / Threshold} & \textbf{Key Critical / Extremal Feature} & \textbf{Physical / Structural Meaning} \\
+\midrule
+General $\Lcal_{R,\gamma}$ ($\gamma\to\infty$) & $\theta_w=O(\gamma_{\min}^{-2})\to 0$ & $\lim_{\gamma_{\min}\to\infty}\kcb(\Lcal_{R,\gamma})=\kcl(R)$ & Universal Zeno classical limit \\
+Depolarizing $\Lcal_\sigma$ ($\forall\sigma>0$) & $\kcb=\tfrac{1}{2}+\tfrac{1}{\Tr(\sigma^{-1})}$ & $\tfrac{1}{2}<\kcb<\kd<\kcl$; max $\tfrac{1}{2}+\tfrac{1}{N^2}$ & Exact universal $O(N)$ ancilla drop \\
+Thermal qubit $K_2(\pi;\gamma)$ & $\det(A^{(0)}-\tfrac{1}{2}G^{(0)})\propto \gamma-(2p-1)$ & Dip $\min_\gamma\kcb\sim\sqrt{\tfrac{2}{3}(1-p)}\to 0^+$ & Anti-Zeno dip paradox ($\kcb>0$) \\
+Complete $K_N(\pi;\gamma)$ ($N\ge 3$) & $\gamma_c^{\mathrm{hier}}(p)=\tfrac{p-1+\sqrt{(1-p)/(2p+1)}}{p}$ & $\gamma_c^{\mathrm{hier}}\in(0,\tfrac{1}{3}]$; $p\to 1^-\implies\kcb\to\tfrac{\gamma}{2}$ & $N$-independent hierarchical healing \\
+Hypercube $Q_n(a,b;\gamma)$ & $\gamma_c^{\mathrm{Cartan}}\le\tfrac{b(b-a)}{2(a+3b)}$ ($\forall n\ge 3$) & $Q_2(1,7)$: $\gamma_c=\tfrac{1}{2}$; $Q_3(1,3)$: $0.0739$ & Uniform $O(1)$ healing across all $n$ \\
+Chiral $\vec{C}_n(p,1-p;\gamma)$ & $S_{\mathrm{cl}}^{(0)}=pq\mathbf{1}\mathbf{1}^T$ (rank $1$) & $\kcb\equiv 0$ ($\forall n\ge 5,\forall p,\forall\gamma\ge 0$) & Total flatness rigidity \\
+$W(F_4)$ bridge $G_{\mathrm{RG}}(\alpha,\beta;\gamma)$ & $\kcl>0\iff P_{\mathrm{vec}}(\alpha,\beta)>0$ & $Q_{\mathrm{vec}}$ invariant; $Q_{\mathrm{triv}}(S)$ healed ($27\times$) & $W(B_3)$-selective dephasing healing \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Preliminaries: Dephasing-Augmented Diagonal-Basis Davies Semigroups}\label{sec:prelim}
+
+Let $V=\{0,\dots,N-1\}$ ($N\ge 2$), let $R=(r_{ij})_{i,j\in V}$ be an arbitrary matrix of non-negative directed transition rates with $r_{ii}=0$, out-degrees $d_i:=\sum_{j\neq i} r_{ij}$, out-neighborhoods $N^+(i):=\{j\neq i : r_{ij}>0\}$, and local $2$-cycle reciprocities $\rho_i:=(R^2)_{ii}=\sum_{m\neq i}r_{im}r_{mi}\ge 0$. Augment the dephasing-free Davies generator $\Lcal_R$ of~\cite{ErikssonC24} by a finite family of diagonal Hermitian pure-dephasing Lindblad jump operators $H_\alpha=\diag(h_0^{(\alpha)},\dots,h_{N-1}^{(\alpha)})\in M_N(\Rbb)$:
+\begin{equation}\label{eq:L_RD}
+\Lcal_{R,D}(X) \;=\; \sum_{i\neq j} r_{ij}\!\left(E_{ij} X E_{ji} - \frac{1}{2}\{E_{ii},X\}\right) \;+\; \sum_\alpha \left(H_\alpha X H_\alpha - \frac{1}{2}\{H_\alpha^2,X\}\right).
+\end{equation}
+On the diagonal Cartan algebra $\Dcal=\operatorname{span}\{E_{ii}\}$, the second sum vanishes identically, so $\Lcal_{R,D}|_{\Dcal}$ is the classical Markov generator $(K f)_i=\sum_{j\neq i} r_{ij}(f_j-f_i)$ independent of $\{H_\alpha\}$. On off-diagonal matrix units $E_{ij}$ ($i\neq j$), direct computation gives
+\begin{equation}\label{eq:offdiag_decay}
+\Lcal_{R,D}(E_{ij}) \;=\; -\!\left(\frac{d_i+d_j}{2} + D_{ij}\right) E_{ij}, \qquad
+D_{ij} \;:=\; \frac{1}{2}\sum_\alpha \big(h_i^{(\alpha)} - h_j^{(\alpha)}\big)^2 \;\ge\; 0,
+\end{equation}
+with $D_{ii}=0$ and $D_{ij}=D_{ji}$. Note that $D=(D_{ij})$ is precisely a symmetric Euclidean distance-squared (conditionally negative-definite) matrix; in the canonical \emph{independent local pure-dephasing} specialization $H_i=\sqrt{\gamma_i}\,E_{ii}$ ($\gamma_i\ge 0$), we write $\Lcal_{R,\gamma}$ and have
+\begin{equation}\label{eq:local_deph}
+D_{ij} \;=\; \frac{\gamma_i + \gamma_j}{2} \qquad (i\neq j), \qquad D_{ii}=0.
+\end{equation}
+In particular, choosing $r_{ij}=\pi_j$ ($i\neq j$) and $\gamma_i=\pi_i$ recovers the exact generalized depolarizing semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ with $\sigma=\diag(\pi_1,\dots,\pi_N)$ (since $\tfrac{d_i+d_j}{2}+\tfrac{\pi_i+\pi_j}{2}=\tfrac{(1-\pi_i)+(1-\pi_j)}{2}+\tfrac{\pi_i+\pi_j}{2}=1$).
+
+For any Lindblad generator $\Lcal$ on $M_N(\Cbb)$, the carr\'e du champ $\Gamma(X,Y):=\tfrac{1}{2}(\Lcal(X^*Y)-\Lcal(X)^*Y-X^*\Lcal(Y))$ and iterated carr\'e du champ $\Gamma_2(X,Y):=\tfrac{1}{2}(\Lcal(\Gamma(X,Y))-\Gamma(\Lcal(X),Y)-\Gamma(X,\Lcal(Y)))$ determine the \emph{complete quantum Bakry--\'Emery curvature} $\kcb(\Lcal):=\sup\{\kappa\in\Rbb:\Gamma_2^{\Lcal\otimes\mathrm{id}_d}(X,X)\ge\kappa\,\Gamma^{\Lcal\otimes\mathrm{id}_d}(X,X)\;\forall d\ge 1,\forall X\in M_N(M_d(\Cbb))\}$, which by Choi's theorem is equivalent to the $N^3\times N^3$ positive-semidefiniteness condition $\Mcal_{\Gamma_2}-\kappa\Mcal_\Gamma\succeq 0$ (indexed by $(a,b,p)\in V^3$ with entries $\Gamma_2(E_{ab},E_{cd})_{pq}-\kappa\Gamma(E_{ab},E_{cd})_{pq}$, attained already at $d=N$). We denote by $\kd(\Lcal)$ the $d=1$ (no-ancilla) Bakry--\'Emery constant on $M_N(\Cbb)$ and by $\kcl(R)$ the classical Bakry--\'Emery curvature of $K=\Lcal_{R,D}|_{\Dcal}$ on $\Dcal$, so always $\kcb(\Lcal_{R,D})\le \kd(\Lcal_{R,D})\le \kcl(R)$.
+
+\section{The Universal Dephasing-Augmented Asymmetric BSM Master Equation}\label{sec:gabsm}
+
+We now prove that adding arbitrary diagonal pure dephasing preserves the exact $N$-block orthogonal decomposition of the $N^3\times N^3$ Choi pencil, and under local dephasing $\gamma_i\ge 0$ preserves exact diagonal-plus-rank-$1$ Sherman--Morrison solvability at every $\kappa\in\Rbb$.
+
+\begin{theorem}[Universal $\gamma$-ABSM Master Equation and Quantum-to-Classical Zeno Limit]\label{thm:gabsm}
+Let $R=(r_{ij})_{i,j\in V}$ be any non-negative directed rate matrix ($r_{ii}=0$) and let $D=(D_{ij})$ be any collective diagonal pure-dephasing matrix~\eqref{eq:offdiag_decay}.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact Orthogonal Choi Block Decomposition:} The $N^3\times N^3$ Choi pencil $\Mcal_{\Gamma_2}-\kappa\Mcal_\Gamma$ decomposes orthogonally into:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item $N(N-1)^2$ pure $1\times 1$ off-diagonal coherence scalars indexed by $(a,b,p)$ with $a\neq b$, $p\neq b$: when $r_{pb}=0$ both $\Gamma$ and $\Gamma_2$ vanish, while when $r_{pb}>0$,
+\begin{equation}\label{eq:off1x1_deph}
+\kappa_{a,b,p}(R,D) \;=\; \underbrace{d_a + \frac{d_b-d_p}{2} + \frac{(R^2)_{pb}}{2r_{pb}}}_{\kappa_{a,b,p}(R,0)} \;+\; 2 D_{ab}
+\end{equation}
+(for local dephasing~\eqref{eq:local_deph}: $\kappa_{a,b,p}(R,\gamma)=\kappa_{a,b,p}(R,0)+\gamma_a+\gamma_b$);
+\item $N$ coupled Cartan--coherence blocks indexed by $w\in V$ on $\{(j,j,w):j\neq w\}\cup\{(w,m,m):m\neq w\}$ (after modding out the constant null direction $\sum_i e_{(i,i,w)}\in\ker\Mcal_\Gamma\cap\ker\Mcal_{\Gamma_2}$). Under the canonical shear transformation $e'_{(w,m,m)}:=e_{(w,m,m)}+\sum_{j\neq w}e_{(j,j,w)}$, the $\Gamma$-block becomes \emph{strictly block-diagonal}:
+\begin{equation}\label{eq:G_blockdiag}
+G'^{(w)}(R,D) \;=\; \diag\!\Big(D_w,\;\; G_{\mathrm{deph}}^{(w)}(D)\Big), \qquad
+D_w := \frac{1}{2}\diag(r_{wj})_{j\in N^+(w)},
+\end{equation}
+where $\big(G_{\mathrm{deph}}^{(w)}(D)\big)_{m,m'}:=\tfrac{1}{2}(D_{wm}+D_{wm'}-D_{mm'})=\tfrac{1}{2}\sum_\alpha(h_m^{(\alpha)}-h_w^{(\alpha)})(h_{m'}^{(\alpha)}-h_w^{(\alpha)})\succeq 0$ is the centered Euclidean Gram matrix of the dephasing jump operators at $w$. Meanwhile, the Cartan--Cartan block $A'^{(w)}_{\mathrm{Cartan}}$ equals the $D$-independent classical Bakry--\'Emery block $\tfrac{1}{2}D_w^{1/2}(M_{\mathrm{bare}}^{(w)}-M_{2\text{-hop}}^{(w)})D_w^{1/2}$ of~\cite{ErikssonC24}, and the Cartan--coherence cross-coupling is \emph{completely independent of $D$} and exactly rank $1$:
+\begin{equation}\label{eq:Across}
+A'^{(w)}_{\mathrm{cross}}(R,D) \;=\; \frac{1}{2}\,\big(r_{wj}r_{jw}\big)_{j\in N^+(w)}\,\mathbf{1}_{N-1}^T.
+\end{equation}
+\end{itemize}
+\item \textbf{Exact $\kappa$-Parametric Sherman--Morrison Reduction for Local Dephasing $\Lcal_{R,\gamma}$:} For arbitrary local pure dephasing $\gamma=(\gamma_0,\dots,\gamma_{N-1})\ge 0$ ($D_{ij}=\tfrac{\gamma_i+\gamma_j}{2}$), the coherence block of $A'^{(w)}-\kappa G'^{(w)}$ is \emph{identically diagonal plus rank $1$} for every $\kappa\in\Rbb$:
+\begin{equation}\label{eq:Acoh_local}
+A'^{(w)}_{\mathrm{coh}}(R,\gamma) - \kappa\,G^{(w)}_{\mathrm{coh}}(\gamma) \;=\; \frac{1}{4}\Big(\diag\!\big(\psi_m^{(w)}(\kappa)\big)_{m\neq w} \;+\; \phi_w(\kappa)\,\mathbf{1}\mathbf{1}^T\Big),
+\end{equation}
+where
+\begin{equation}\label{eq:psi_phi}
+\psi_m^{(w)}(\kappa) \;:=\; \rho_m + \gamma_m(\gamma_m + 2\gamma_w + 2d_w - 2\kappa), \qquad
+\phi_w(\kappa) \;:=\; \rho_w + \gamma_w(\gamma_w + 2d_w - 2\kappa).
+\end{equation}
+Consequently, when $A'^{(w)}_{\mathrm{coh}}-\kappa G^{(w)}_{\mathrm{coh}}\succ 0$, namely $\psi_m^{(w)}(\kappa)>0$ for all $m\neq w$ and $1+\phi_w(\kappa)\sum_{m\neq w}\big(\psi_m^{(w)}(\kappa)\big)^{-1}>0$ (with singular limits $\psi_m^{(w)}=0$ handled by Moore--Penrose pseudoinverse), $\kappa\le\kcb(\Lcal_{R,\gamma})$ holds if and only if $\kappa\le \kappa_{a,b,p}(R,\gamma)$ for all active $(a,b,p)$ and, for every $w\in V$,
+\begin{equation}\label{eq:Mw_gamma}
+M^{(w)}(R,\gamma;\kappa) \;:=\; M_{\mathrm{bare}}^{(w)}(R) - M_{2\text{-hop}}^{(w)}(R) - 2\,\theta_w(R,\gamma;\kappa)\,u^{(w)}(u^{(w)})^T \;\succeq\; \kappa\, I_{|N^+(w)|},
+\end{equation}
+where $u_j^{(w)}:=\sqrt{r_{wj}}\,r_{jw}$ and the $\kappa$-parametric reciprocity penalty is
+\begin{equation}\label{eq:theta_gamma}
+\theta_w(R,\gamma;\kappa) \;=\; \frac{\sum_{m\neq w} \big(\psi_m^{(w)}(\kappa)\big)^{-1}}{1 + \phi_w(\kappa)\sum_{m\neq w} \big(\psi_m^{(w)}(\kappa)\big)^{-1}}.
+\end{equation}
+\item \textbf{Universal Quantum-to-Classical Zeno Curvature Interpolation Law:} For every finite directed rate matrix $R$, under uniform local dephasing $\gamma_i=\gamma>0$ (or general $\gamma_{\min}:=\min_i\gamma_i\to\infty$), we have $\theta_w(R,\gamma;\kappa)\le \tfrac{N-1}{(N+2)\gamma^2}<\gamma^{-2}$ for all $\kappa\le d_w$ and $\kappa_{a,b,p}(R,\gamma)=\kappa_{a,b,p}(R,0)+2\gamma\to+\infty$. Hence
+\begin{equation}\label{eq:zeno_limit}
+\lim_{\gamma_{\min}\to\infty} \kcb(\Lcal_{R,\gamma}) \;=\; \kcl(R) \;=\; \min_{w\in V}\lambda_{\min}\!\big(M_{\mathrm{bare}}^{(w)}(R)-M_{2\text{-hop}}^{(w)}(R)\big),
+\end{equation}
+with exact $O(\gamma_{\min}^{-2})$ Cartan convergence rate.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\Lcal_{R,D}(E_{ii})\in\Dcal$ and $\Lcal_{R,D}(E_{ab})=-(\tfrac{d_a+d_b}{2}+D_{ab})E_{ab}$ ($a\neq b$), the nonzero pattern of $(\Mcal_\Gamma,\Mcal_{\Gamma_2})$ is identical to the dephasing-free case~\cite{ErikssonC24}: the Choi space splits orthogonally into the $N(N-1)^2$ singletons $(a,b,p)$ ($a\neq b,p\neq b$) and the $N$ subspaces $\operatorname{span}\{(i,i,w):i\in V\}\oplus\operatorname{span}\{(w,m,m):m\neq w\}$. On a singleton $(a,b,p)$ with $r_{pb}>0$, $\Gamma(E_{ab},E_{ab})_{pp}=\tfrac{1}{2}r_{pb}$ is unchanged by $D$, while $\Lcal_{R,D}(E_{ab})$ shifts by $-D_{ab}E_{ab}$, shifting $\Gamma_2(E_{ab},E_{ab})_{pp}$ by $-\tfrac{1}{2}[-2D_{ab}\Gamma(E_{ab},E_{ab})_{pp}]=+D_{ab}r_{pb}$; dividing by $\tfrac{1}{2}r_{pb}$ gives~\eqref{eq:off1x1_deph}.
+
+On block $w$, modding out $\sum_i e_{(i,i,w)}$ leaves $\{(j,j,w):j\neq w\}\cup\{(w,m,m):m\neq w\}$. Direct evaluation gives
+\begin{align*}
+(G^{(w)})_{(j,j,w),(j',j',w)} &= \tfrac{1}{2}r_{wj}\delta_{jj'}, \qquad
+(G^{(w)})_{(j,j,w),(w,m,m)} = -\tfrac{1}{2}r_{wj}, \\
+(G^{(w)})_{(w,m,m),(w,m',m')} &= \tfrac{1}{2}(D_{wm}+D_{wm'}-D_{mm'}+d_w).
+\end{align*}
+Applying the shear $T=\begin{psmallmatrix}I & \mathbf{1}\mathbf{1}^T\\ 0 & I\end{psmallmatrix}$ cancels the cross term in $G'^{(w)}=T^T G^{(w)} T$ identically and subtracts $\tfrac{1}{2}d_w\mathbf{1}\mathbf{1}^T$ from the lower-right block, leaving~\eqref{eq:G_blockdiag}. For $A'^{(w)}=T^T A^{(w)} T$, since $\Lcal_{R,D}|_{\Dcal}$ is $D$-independent, $A'^{(w)}_{\mathrm{Cartan}}$ is unchanged; moreover, $(A^{(w)})_{(j,j,w),(w,m,m)}$ is identical to $D=0$ because $\Gamma(E_{jj},E_{wm})$ is purely off-diagonal while $\Lcal_{R,D}(E_{jj})\in\Dcal$ and the $D_{wm}$ terms cancel in $T^T A^{(w)} T$, yielding the $D$-independent rank-$1$ cross block~\eqref{eq:Across}. For local dephasing $D_{ij}=\tfrac{\gamma_i+\gamma_j}{2}$, $G^{(w)}_{\mathrm{coh}}(\gamma)=\tfrac{1}{2}(\diag(\gamma_m)+\gamma_w\mathbf{1}\mathbf{1}^T)$, while direct expansion of $A'^{(w)}_{\mathrm{coh}}$ (verified in Lean Theorem~1 and Suite~1) yields
+\[
+(A'^{(w)}_{\mathrm{coh}})_{m,m'} = \frac{1}{4}\!\big(\gamma_w^2+2\gamma_w d_w+\rho_w\big) + \frac{\delta_{mm'}}{4}\!\big(\gamma_m^2+2\gamma_m(\gamma_w+d_w)+\rho_m\big).
+\]
+Subtracting $\kappa G^{(w)}_{\mathrm{coh}}(\gamma)$ gives~\eqref{eq:Acoh_local}--\eqref{eq:psi_phi}. Applying the Sherman--Morrison inverse
+\[
+\mathbf{1}^T\big(\diag(\psi_m)_{m\neq w}+\phi_w\mathbf{1}\mathbf{1}^T\big)^{-1}\mathbf{1} \;=\; \frac{\sum_{m\neq w}\psi_m^{-1}}{1+\phi_w\sum_{m\neq w}\psi_m^{-1}} \;=\; \theta_w(R,\gamma;\kappa)
+\]
+to the Schur complement $A'^{(w)}_{\mathrm{Cartan}}-\kappa D_w - A'^{(w)}_{\mathrm{cross}}(A'^{(w)}_{\mathrm{coh}}-\kappa G^{(w)}_{\mathrm{coh}})^{-1}(A'^{(w)}_{\mathrm{cross}})^T$ and conjugating by $\sqrt{2}D_w^{-1/2}$ yields~\eqref{eq:Mw_gamma}--\eqref{eq:theta_gamma}. Finally, for uniform $\gamma_i=\gamma>0$ and any $\kappa\le d_w$, $\psi_m^{(w)}(\kappa)\ge 3\gamma^2$ and $\phi_w(\kappa)\ge\gamma^2$, giving $\theta_w(R,\gamma;\kappa)\le \tfrac{N-1}{(N+2)\gamma^2}<\gamma^{-2}$ (Lean Theorem~3). Since $\kcb(\Lcal_{R,\gamma})\le\kcl(R)$ always and $M_{\mathrm{bare}}^{(w)}-M_{2\text{-hop}}^{(w)}-2\theta_w u^{(w)}(u^{(w)})^T\to M_{\mathrm{bare}}^{(w)}-M_{2\text{-hop}}^{(w)}$ at rate $O(\gamma^{-2})$ (and likewise for any $\gamma_{\min}\to\infty$), taking $\gamma_{\min}\to\infty$ proves~\eqref{eq:zeno_limit}.
+\end{proof}
+
+\begin{remark}[Collective vs.\ Local Dephasing]\label{rem:collective}
+Theorem~\ref{thm:gabsm}(1) holds for \emph{arbitrary} collective diagonal pure dephasing $D_{ij}=\tfrac{1}{2}\sum_\alpha(h_i^{(\alpha)}-h_j^{(\alpha)})^2$ (audited via direct $N^3\times N^3$ rational Choi verification for $H=\diag(0,1,3)$ in Suite~1). The special feature of local pure dephasing $D_{ij}=\tfrac{\gamma_i+\gamma_j}{2}$ is that $G_{\mathrm{deph}}^{(w)}$ and $A'^{(w)}_{\mathrm{coh}}$ share the exact diagonal-plus-rank-$1$ basis $\mathbf{1}$, collapsing the $(N-1)\times(N-1)$ coherence inversion to the scalar sum~\eqref{eq:theta_gamma}.
+\end{remark}
+
+\section{Exact Curvature and Ancilla-Drop Hierarchy of Generalized Depolarizing Semigroups $\Lcal_\sigma$}\label{sec:lsigma}
+
+Previous bounds on $\kcb(\Lcal_\sigma)$ for non-tracial generalized depolarizing semigroups $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ (e.g.\ $\kcb(\Lcal_\sigma)>\tfrac{1}{2}$ in~\cite[Remark~4.2]{ErikssonC24}, and tracial bounds in~\cite{BrannanGaoJunge2022,WirthZhang2023}) left open the exact closed-form value for general full-rank states $\sigma\in\Dcal_+(M_N(\Cbb))$. Theorem~\ref{thm:gabsm} solves this problem completely in one line.
+
+\begin{theorem}[Exact Complete Curvature and Universal Strict Ancilla-Drop Hierarchy of $\Lcal_\sigma$]\label{thm:lsigma}
+Let $N\ge 2$ and let $\sigma\in\Dcal_+(M_N(\Cbb))$ be \emph{any} full-rank density matrix with eigenvalues $\pi_1,\dots,\pi_N>0$ ($\sum_i\pi_i=1$), minimum eigenvalue $\lambda_{\min}(\sigma):=\min_i\pi_i$, and inverse trace $\Sigma(\sigma):=\Tr(\sigma^{-1})=\sum_{i=1}^N \pi_i^{-1}$. Then:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact Closed Forms (Complete, No-Ancilla, Classical):}
+\begin{equation}\label{eq:lsigma_exact}
+\kcb(\Lcal_\sigma) \;=\; \frac{1}{2} + \frac{1}{\Tr(\sigma^{-1})}, \qquad
+\kd(\Lcal_\sigma) \;=\; \frac{1}{2} + \frac{\lambda_{\min}(\sigma)}{1+\lambda_{\min}(\sigma)}, \qquad
+\kcl(\Lcal_\sigma) \;=\; \frac{1}{2} + \lambda_{\min}(\sigma).
+\end{equation}
+\item \textbf{Universal Strict Three-Level Hierarchy:} For \emph{every} $N\ge 2$ and \emph{every} $\sigma\in\Dcal_+(M_N(\Cbb))$,
+\begin{equation}\label{eq:lsigma_hier}
+\frac{1}{2} \;<\; \kcb(\Lcal_\sigma) \;<\; \kd(\Lcal_\sigma) \;<\; \kcl(\Lcal_\sigma).
+\end{equation}
+\item \textbf{Explicit Entangled Saturation Witness:} In the eigenbasis of $\sigma$, for every $a\in\{0,\dots,N-1\}$ the ancilla-assisted operator $X^{(a)}:=\sum_{b=0}^{N-1}\pi_b^{-1}E_{ab}\otimes|e_0\rangle\langle e_b|\in M_N(M_N(\Cbb))$ evaluated on $|\Phi\rangle=\sum_{j=0}^{N-1}|e_j\rangle\otimes|e_j\rangle$ saturates $\Gamma_2^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})=\kcb(\Lcal_\sigma)\Gamma^{\Lcal_\sigma\otimes\mathrm{id}_N}(X^{(a)},X^{(a)})$ with equality simultaneously across all $N$ blocks. Meanwhile, $\kd(\Lcal_\sigma)$ is saturated at $d=1$ by $Y=|e_j\rangle\langle e_{\min}|$ ($j\neq\min$).
+\item \textbf{Unique Tracial Maximum, $O(N)$ Ancilla Drop, and Exact Infimum $+\tfrac{1}{2}$:} Over $\Dcal_+(M_N(\Cbb))$, $\kcb(\Lcal_\sigma)$ is uniquely maximized at $\sigma=I/N$ with
+\[
+\kcb(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N^2} \;<\; \kd(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N+1} \;<\; \kcl(\Lcal_{I/N}) \;=\; \frac{1}{2} + \frac{1}{N},
+\]
+displaying an asymptotic $O(N)$ ancilla-drop ratio $(\kd-\tfrac{1}{2})/(\kcb-\tfrac{1}{2})=\tfrac{N^2}{N+1}\sim N$, while $\inf_{\sigma\in\Dcal_+(M_N)}\kcb(\Lcal_\sigma)=+\tfrac{1}{2}$ (an exact $+1$ jump over the universal $-\tfrac{1}{2}$ infimum of dephasing-free $\Lcal_{K_N(\pi)}$~\cite{ErikssonC24}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By unitary covariance $\Lcal_{U\sigma U^*}(X)=U\Lcal_\sigma(U^*XU)U^*$, we may assume $\sigma=\diag(\pi_1,\dots,\pi_N)$, so $\Lcal_\sigma=\Lcal_{R,\gamma}$ with $r_{ij}=\pi_j$ ($i\neq j$) and $\gamma_i=\pi_i$. Then $d_w=1-\pi_w$ and $\rho_m=\pi_m(1-\pi_m)$. Substituting into~\eqref{eq:psi_phi} yields a striking cancellation of $\pi_w$ and $\pi_m^2$:
+\begin{align*}
+\psi_m^{(w)}(\kappa) &\;=\; \pi_m(1-\pi_m)+\pi_m\big(\pi_m+2\pi_w+2(1-\pi_w)-2\kappa\big) \;=\; \pi_m(3-2\kappa), \\
+\phi_w(\kappa) &\;=\; \pi_w(3-2\pi_w-2\kappa).
+\end{align*}
+Writing $S_w:=\sum_{m\neq w}\pi_m^{-1}=\Sigma-\pi_w^{-1}$, we obtain $\sum_{m\neq w}(\psi_m^{(w)})^{-1}=S_w/(3-2\kappa)$ and hence
+\[
+\theta_w(\kappa) \;=\; \frac{\Sigma\pi_w-1}{\pi_w^2\big(3\Sigma - 2\Sigma\kappa - 2\Sigma\pi_w + 2\big)}.
+\]
+As shown in~\cite[Theorem~4.1]{ErikssonC24}, $M_{\mathrm{bare}}^{(w)}-M_{2\text{-hop}}^{(w)}=\tfrac{3}{2}I-v^{(w)}(v^{(w)})^T$ with $\|v^{(w)}\|^2=1-\pi_w$ and $u^{(w)}=\pi_w v^{(w)}$. Thus the eigenvalues of $M^{(w)}(\kappa)-\kappa I$ are $\tfrac{3}{2}-\kappa$ (on $(v^{(w)})^\perp$) and, along $v^{(w)}$,
+\begin{equation}\label{eq:lsigma_collapse}
+\lambda_v^{(w)}(\kappa) \;=\; \frac{3}{2} - \kappa - (1-\pi_w)\big(1+2\pi_w^2\theta_w(\kappa)\big)
+\;=\; \frac{(3-2\kappa)\big(\Sigma + 2 - 2\Sigma\kappa\big)}{2\big(3\Sigma - 2\Sigma\kappa - 2\Sigma\pi_w + 2\big)}
+\end{equation}
+(verified identically in Lean Theorem~5). At $\kappa^*:=\tfrac{1}{2}+\tfrac{1}{\Sigma}$, since $\Sigma\ge N^2\ge 4$, we have $3-2\kappa^*=2(1-\Sigma^{-1})>0$ (so $\psi_m^{(w)}(\kappa^*)>0$ for all $m\neq w$) and the denominator factor in~\eqref{eq:lsigma_collapse} equals $2\Sigma(1-\pi_w)>0$ (Lean Theorem~6), so $A'^{(w)}_{\mathrm{coh}}-\kappa^* G^{(w)}_{\mathrm{coh}}\succ 0$ and $\lambda_v^{(w)}(\kappa^*)=0$ identically for \emph{every} $w\in V$! Meanwhile, every $1\times 1$ coherence scalar~\eqref{eq:off1x1_deph} satisfies $\kappa_{a,b,p}=(\tfrac{3}{2}-\pi_a-\pi_b)+(\pi_a+\pi_b)\equiv\tfrac{3}{2}>\kappa^*$ (Lean Theorem~4). Since $\lambda_v^{(w)}(\kappa)$ changes sign from positive to negative across $\kappa^*$, this proves $\kcb(\Lcal_\sigma)=\tfrac{1}{2}+\tfrac{1}{\Sigma}$ identically.
+
+For the explicit entangled witness $X^{(a)}=\sum_b\pi_b^{-1}E_{ab}\otimes|e_0\rangle\langle e_b|$, we have $E(X^{(a)})=I_N\otimes|e_0\rangle\langle e_a|$ and $Y=X^{(a)}-E(X^{(a)})$ satisfies $\Gamma(X,X)=\tfrac{1}{2}(E(Y^*Y)+Y^*Y)$ and $\Gamma_2(X,X)=\tfrac{1}{4}(3E(Y^*Y)+Y^*Y)$. Direct expansion gives $B:=\sum_i\pi_i(Y^*Y)_{ii}=\sum_{i\neq a}\pi_i^{-1}|e_i\rangle\langle e_i|+(\pi_a^{-1}-1)|e_a\rangle\langle e_a|$, so $\langle\Phi,E(Y^*Y)\Phi\rangle=\Sigma-1$ and $\langle\Phi,Y^*Y\Phi\rangle=(\sum_b\pi_b^{-1}-1)^2=(\Sigma-1)^2$ (Lean Theorem~7), saturating $\Gamma_2=\kappa^*\Gamma$ with equality.
+
+For $d=1$, $E(Y^*Y)=\Tr(\sigma Y^*Y)I_N$ is scalar, so $\Gamma_2(X,X)\ge\kappa\Gamma(X,X)$ for all $X\in M_N(\Cbb)$ is equivalent to $(3-2\kappa)\Tr(\sigma Y^*Y)\ge (2\kappa-1)\|Y\|_{\mathrm{op}}^2$ for all $Y$ with $\Tr(\sigma Y)=0$. Since $\Tr(\sigma Y^*Y)\ge\lambda_{\min}(\sigma)\Tr(Y^*Y)\ge\lambda_{\min}(\sigma)\|Y\|_{\mathrm{op}}^2$, with equality at $Y=|e_j\rangle\langle e_{\min}|$ ($j\neq\min$, which has $\Tr(\sigma Y)=0$), we obtain $\tfrac{2\kappa-1}{3-2\kappa}\le\lambda_{\min}(\sigma)$, i.e.\ $\kd(\Lcal_\sigma)=\tfrac{1}{2}+\tfrac{\lambda_{\min}(\sigma)}{1+\lambda_{\min}(\sigma)}$. Together with $\kcl(\Lcal_\sigma)=\tfrac{1}{2}+\lambda_{\min}(\sigma)$, observing that $\sum_{k\neq\min}\pi_k=1-\lambda_{\min}<1$ forces $\sum_{k\neq\min}\pi_k^{-1}\ge(1-\lambda_{\min})^{-1}>1$, hence $\Sigma>\lambda_{\min}^{-1}+1$ and $\tfrac{1}{\Sigma}<\tfrac{\lambda_{\min}}{1+\lambda_{\min}}<\lambda_{\min}$ (Lean Theorem~8), proving~\eqref{eq:lsigma_hier}. Part~(4) follows immediately from Cauchy--Schwarz $\Sigma(\sigma)\ge(\sum_i 1)^2/\sum_i\pi_i=N^2$ (equality iff $\sigma=I/N$, Lean Theorem~9) and letting $\lambda_{\min}\to 0^+$ ($\Sigma\to\infty$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_lsigma_ancilla_drop_and_qubit_anti_zeno_dip.pdf}
+\caption{\textbf{(a)} Universal strict three-level hierarchy $\tfrac{1}{2}<\kcb(\Lcal_\sigma)<\kd(\Lcal_\sigma)<\kcl(\Lcal_\sigma)$ (Theorem~\ref{thm:lsigma}) for $N=3$ $2$-level Gibbs states vs.\ the dephasing-free collapse of $\Lcal_{K_3(\pi)}$ ($\gamma=0$, $p_c(3)\approx 0.868$). \textbf{(b)} The Thermal Qubit Anti-Zeno Dephasing-Dip Paradox on $\Lcal_{K_2(\pi;\gamma)}$ (Theorem~\ref{thm:qubitdip}): while the tracial qubit ($p=\tfrac{1}{2}$) is strictly increasing in $\gamma$, every non-tracial qubit ($p>\tfrac{1}{2}$) drops strictly below $\tfrac{1}{2}$ on $(0,2p-1)$, collapsing as $\sqrt{\tfrac{2}{3}(1-p)}\to 0^+$ before recovering $\Lcal_\sigma$ at $\gamma=1$ and $\kcl$ as $\gamma\to\infty$.}\label{fig:fig1}
+\end{figure}
+
+\section{Thermal Qubit Anti-Zeno Dephasing-Dip Paradox and Hierarchical $K_N$ Healing}\label{sec:qubitdip}
+
+Because $\kcb(\Lcal_{R,\gamma})$ starts at $\kcb(\Lcal_R)$ ($\gamma=0$), passes through $\tfrac{1}{2}+\tfrac{1}{\Tr(\sigma^{-1})}>\tfrac{1}{2}$ at $\gamma=1$, and converges to $\kcl(R)$ as $\gamma\to\infty$, one might expect adding pure dephasing to be monotonically beneficial. We now prove that this fails dramatically already on a \emph{single thermal qubit} ($N=2$).
+
+\begin{theorem}[Thermal Qubit Anti-Zeno Dephasing-Dip Paradox and $K_N$ Hierarchical Healing]\label{thm:qubitdip}
+Consider the dephasing-interpolated complete thermal jump semigroup $\Lcal_{K_N(\pi;\gamma)}$ with $r_{ij}=\pi_j$ ($i\neq j$) and proportional local pure dephasing $g_i=\gamma\pi_i$ ($\gamma\ge 0$, interpolating $\Lcal_{K_N(\pi)}$ at $\gamma=0$ to $\Lcal_\sigma$ at $\gamma=1$ and classical $\kcl$ as $\gamma\to\infty$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact Thermal Qubit Closed Form and $\gamma=1$ Block Crossover ($N=2$):} For $\pi=(p,1-p)$ with $p\in[\tfrac{1}{2},1)$ and $\gamma>0$, setting
+\begin{equation}\label{eq:qubit_exact}
+\lambda_-(p,\gamma) \;:=\; \frac{\gamma^2 + 3\gamma + 2p(1-p) - \sqrt{\Delta(p,\gamma)}}{4\gamma},
+\end{equation}
+where $\Delta(p,\gamma)=\gamma^4+(2-8p)\gamma^3+(12p^2-4p+1)\gamma^2+4p(1-p)\gamma+4p^2(1-p)^2$, we have
+\[
+\kcb(\Lcal_{K_2(\pi;\gamma)}) \;=\; \min\!\big(\lambda_-(p,\gamma),\;\lambda_-(1-p,\gamma)\big) \;=\;
+\begin{cases}
+\lambda_-(p,\gamma), & \gamma\in(0,1],\\
+\lambda_-(1-p,\gamma), & \gamma\in[1,\infty),
+\end{cases}
+\]
+with an exact $w=0\leftrightarrow w=1$ block crossover precisely at the generalized depolarizing point $\gamma=1$ ($\kcb=\tfrac{1}{2}+p(1-p)$). It is strictly positive for \emph{all} $p\in(0,1)$ and \emph{all} $\gamma\ge 0$, with $\kcb|_{\gamma=0}=\tfrac{1}{2}$ and $\lim_{\gamma\to\infty}\kcb=\tfrac{3}{2}-p=\kcl$.
+\item \textbf{Anti-Zeno Dephasing-Dip Paradox and Asymptotic $100\%$ Collapse:} For the tracial qubit ($p=\tfrac{1}{2}$), $\kcb(\gamma)>\tfrac{1}{2}$ strictly for all $\gamma>0$ (no dip). By contrast, for \emph{every} non-tracial thermal qubit $p\in(\tfrac{1}{2},1)$, the ground-state block determinant at $\kappa=\tfrac{1}{2}$ factors identically as
+\begin{equation}\label{eq:dip_factor}
+\det\!\Big(A^{(0)}-\frac{1}{2}G^{(0)}\Big) \;=\; \frac{p(1-p)\,\gamma}{8}\big(\gamma - (2p-1)\big),
+\end{equation}
+proving that $\kcb(\Lcal_{K_2(\pi;\gamma)})<\tfrac{1}{2}$ strictly on the entire open window $\gamma\in(0,2p-1)$ and recrosses $\tfrac{1}{2}$ at the exact threshold $\gamma_0(p)=2p-1$. In the low-temperature limit $p=1-\varepsilon\to 1^-$,
+\begin{equation}\label{eq:dip_asympt}
+\min_{\gamma>0}\,\kcb(\Lcal_{K_2(\pi;\gamma)}) = \sqrt{\frac{2}{3}(1-p)} + O(1-p) \to 0^+
+\quad\text{at}\quad
+\gamma^*(p) = \sqrt{\frac{2}{3}(1-p)} + O(1-p).
+\end{equation}
+\item \textbf{Universal $N$-Independent Hierarchical Healing for $K_N(\pi;\gamma)$ ($N\ge 3$):} In the hierarchical limit $\pi_N\to 0^+$ at fixed ground-state population $\pi_{\max}=p\in(\tfrac{1}{2},1)$, the negative curvature $\tfrac{1}{2}-p<0$ at $\gamma=0$ heals ($\kcb\ge 0$) if and only if $\gamma\ge\gamma_c^{\mathrm{hier}}(p)$, where
+\begin{equation}\label{eq:kn_hier}
+\gamma_c^{\mathrm{hier}}(p) \;=\; \frac{p - 1 + \sqrt{(1-p)/(2p+1)}}{p} \;\in\; \left(0,\frac{1}{3}\right)
+\end{equation}
+is strictly independent of $N\ge 3$ (e.g.\ $\gamma_c^{\mathrm{hier}}(\tfrac{3}{4})=\tfrac{2\sqrt{10}-5}{15}\in(\tfrac{88}{1000},\tfrac{89}{1000})$). Moreover, for any fixed $\gamma\in(0,1]$, $\lim_{p\to 1^-}\lim_{\pi_N\to 0^+}\kcb(\Lcal_{K_N(\pi;\gamma)})=\tfrac{\gamma}{2}>0$, instantaneously lifting the universal $-\tfrac{1}{2}$ collapse to strictly positive curvature.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $N=2$ with $q:=1-p$ and $D_{01}=\tfrac{\gamma}{2}(p+q)=\tfrac{\gamma}{2}$, Theorem~\ref{thm:gabsm} reduces the $8\times 8$ Choi pencil to two $2\times 2$ blocks ($w\in\{0,1\}$) and $1\times 1$ scalars $\tfrac{3}{2}-1+\gamma=\tfrac{1}{2}+\gamma$. At $w=0$, $G^{(0)}=\begin{psmallmatrix}q/2 & -q/2\\ -q/2 & (\gamma+q)/2\end{psmallmatrix}$ and $A^{(0)}=\begin{psmallmatrix}q(3p+q)/4 & -q/4\\ -q/4 & (\gamma^2+2\gamma q+q)/4\end{psmallmatrix}$, giving $\det(A^{(0)}-\kappa G^{(0)})=\tfrac{p-1}{16}\,Q_{\mathrm{sec}}(p,\gamma,\kappa)$ where
+\[
+Q_{\mathrm{sec}}(p,\gamma,\kappa) := 2\gamma^2\kappa - (2p+1)\gamma^2 - 4\gamma\kappa^2 + 6\gamma\kappa + (4p^2-2p-2)\gamma - 4p(1-p)\kappa - 2p(1-p).
+\]
+Solving $Q_{\mathrm{sec}}=0$ yields $\lambda_-(p,\gamma)$ in~\eqref{eq:qubit_exact} for $w=0$ and $\lambda_-(1-p,\gamma)$ for $w=1$. Direct subtraction gives $\Delta(p,\gamma)-\Delta(1-p,\gamma)=8\gamma^2(2p-1)(1-\gamma)$, so for $p\in(\tfrac{1}{2},1)$ we have $\Delta(p,\gamma)>\Delta(1-p,\gamma)$ on $(0,1)$ and $\Delta(p,\gamma)<\Delta(1-p,\gamma)$ on $(1,\infty)$, proving the exact $w=0\leftrightarrow w=1$ crossover at $\gamma=1$ (with both roots strictly below the $1\times 1$ scalar $\tfrac{1}{2}+\gamma$). At $\kappa=0$, $-Q_{\mathrm{sec}}(p,\gamma,0)=\gamma^2(2p+1)+2\gamma(1-p)(1+2p)+2p(1-p)>0$ for all $p\in(0,1),\gamma\ge 0$ (Lean Theorem~11), proving unconditional positivity $\kcb>0$. At $\kappa=\tfrac{1}{2}$, $Q_{\mathrm{sec}}(p,\gamma,\tfrac{1}{2})=2\gamma p(2p-1-\gamma)$ (Lean Theorem~10), yielding~\eqref{eq:dip_factor}; at $p=\tfrac{1}{2}$ this reduces to $-2\gamma^2<0$ (no dip, Lean Theorem~13). Substituting $p=1-\varepsilon$, $\gamma=a\sqrt{\varepsilon}$, $\kappa=b\sqrt{\varepsilon}$ into $Q_{\mathrm{sec}}=0$ gives at leading order $O(\varepsilon)$ the exact relation $(-3a^2+6ab-2)\varepsilon+O(\varepsilon^{3/2})=0$, i.e.\ $b=\tfrac{a}{2}+\tfrac{1}{3a}\ge\sqrt{\tfrac{2}{3}}$ by AM--GM (cleared identity $(3a^2+2)^2-24a^2=(3a^2-2)^2\ge 0$, Lean Theorem~12), with unique minimum $b^*=\sqrt{\tfrac{2}{3}}$ at $a^*=\sqrt{\tfrac{2}{3}}$, establishing~\eqref{eq:dip_asympt}.
+
+For Part~(3), on $K_N(\pi;\gamma)$ ($N\ge 3$) with $\pi_N\to 0^+$ at fixed $\pi_{\max}=p$, $\psi_N^{(w)}(\kappa)=\pi_N(1+2\gamma(1-p)+2\gamma^2 p-2\gamma\kappa+O(\pi_N))\to 0^+$, driving $\sum_{m\neq w}(\psi_m^{(w)})^{-1}\to\infty$ and hence $\theta_w(\kappa)\to 1/\phi_w(\kappa)$ independently of $N$. The Cartan eigenvalue $\tfrac{3}{2}-\kappa-(1-p)(1+2p^2/\phi_w(\kappa))=0$ at $\kappa=0$ reduces to the quadratic $H(p,\gamma):=\gamma^2 p(2p+1)+2\gamma(1-p)(2p+1)+(1-p)(1-2p)=0$, whose unique positive root is~\eqref{eq:kn_hier}. Evaluating at $\gamma=\tfrac{1}{3}$ yields the exact sum of squares $2\cdot 3^4 H(p,\tfrac{1}{3})=9((4p-5)^2+5)>0$ for all $p\in\Rbb$ (Lean Theorem~14), proving $\gamma_c^{\mathrm{hier}}(p)<\tfrac{1}{3}$ universally (bracketed at $p=\tfrac{3}{4}$ in Lean Theorem~15 and Suite~3). Sending $p\to 1^-$ in the hierarchical secular numerator gives $-\gamma(\gamma-2\kappa)(2\kappa-3)=0$ (Lean Theorem~14), selecting $\kappa=\tfrac{\gamma}{2}>0$ for every $\gamma\in(0,1]$.
+\end{proof}
+
+\section{Uniform $O(1)$ Healing of Secularized Hypercubes and Chiral Flatness Rigidity}\label{sec:qn_chiral}
+
+In~\cite{ErikssonC24}, we showed that secularizing $n$ thermal qubits into edge-resolved hypercube jumps $\Lcal_{Q_n}(a,b)$ ($b\ge a>0$) drives $\kcb<0$ at $b/a>5$ ($n=2$, coherence) and at $(b/a)_c(n)=\tfrac{2^{n-1}}{2^{n-1}-1}\to 1$ ($n\ge 3$, Cartan). Remarkably, while the critical temperature collapses exponentially with $n$, a \emph{uniform $n$-independent $O(1)$ local dephasing rate} heals all $n\ge 3$ simultaneously.
+
+\begin{theorem}[Uniform $O(1)$ Dephasing Healing of $\Lcal_{Q_n}(a,b;\gamma)$ and Chiral Flatness Rigidity]\label{thm:qn_heal}
+Let $b\ge a>0$ and equip the secularized thermal hypercube $\Lcal_{Q_n}(a,b)$ ($n\ge 2$) with uniform local pure dephasing $g_x=\gamma\ge 0$ ($\forall x\in\{0,1\}^n$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact All-Hamming-Weight Dominance:} For every $n\ge 2$ and every $\gamma\ge 0$, the ground-state Cartan block $M^{(\mathbf{0})}(\gamma;0)$ unconditionally dominates all Hamming-weight blocks $0\le k\le n$:
+\[
+M^{(\mathbf{0})}(\gamma;0)\succeq 0 \quad\Longrightarrow\quad M^{(x)}(\gamma;0)\succeq 0 \quad(\forall x\in\{0,1\}^n).
+\]
+\item \textbf{Exact Minimal Healing Thresholds and Uniform $O(1)$ Ceiling:} The secularized thermal hypercube satisfies $\kcb(\Lcal_{Q_n}(a,b;\gamma))\ge 0$ if and only if $\gamma\ge\max(\gamma_c^{\mathrm{coh}}(n,a,b),\,\gamma_c^{\mathrm{Cartan}}(n,a,b))$, where:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item the $1\times 1$ coherence threshold is $\gamma_c^{\mathrm{coh}}(n,a,b)=\max\!\big(0,\tfrac{b-(2n+1)a}{4}\big)$ (exact for $n=2$, e.g.\ $\gamma_c(Q_2(1,7))=\tfrac{1}{2}$ with linear law $\kcb=-1+2\gamma$ on $[0,1]$);
+\item for $n\ge 3$ and $b/a>\tfrac{2^{n-1}}{2^{n-1}-1}$, $\gamma_c^{\mathrm{Cartan}}(n,a,b)$ is the unique positive root of
+\begin{equation}\label{eq:qn_quad}
+(2^n+2)(a+3b)\,\gamma^2 + 2^{n+1}na(a+3b)\,\gamma - nab\big((2^n-4)b - 2^n a\big) \;=\; 0
+\end{equation}
+(e.g.\ $\gamma_c^{\mathrm{Cartan}}(Q_3(1,3))=\tfrac{3\sqrt{17}-12}{5}\approx 0.073863$, $\gamma_c^{\mathrm{Cartan}}(Q_4(1,3))\approx 0.182801$), satisfying the \emph{uniform $n$-independent $O(1)$ ceiling}
+\begin{equation}\label{eq:qn_unif}
+\gamma_c^{\mathrm{Cartan}}(n,a,b) \;<\; \gamma_{\mathrm{unif}}(a,b) \;:=\; \frac{b(b-a)}{2(a+3b)} \qquad (\forall n\ge 3),
+\end{equation}
+with $\lim_{n\to\infty}\gamma_c^{\mathrm{Cartan}}(n,a,b)=\gamma_{\mathrm{unif}}(a,b)$ (as $\gamma_c^{\mathrm{coh}}=0$ for $n\ge\tfrac{b/a-1}{2}$).
+\end{itemize}
+\item \textbf{Chiral Cycle Flatness Rigidity ($n\ge 5$):} On the directed cycle $\vec{C}_n(p,1-p;\gamma)$ ($p\in[0,1]$) with any local pure dephasing $\gamma\ge 0$, $\kcb(\vec{C}_n(p,1-p;\gamma))\equiv 0$ identically for all $n\ge 5$, all $p\in[0,1]$, and all $\gamma\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every vertex $x\in Q_n$ of Hamming weight $k$ has identical reciprocity $\rho_x=nab$ and out-degree $d_x=(n-k)a+kb=na+k(b-a)$, which is non-decreasing in $k$. By~\cite[Theorem~5.1]{ErikssonC24}, the classical block $M_{\mathrm{bare}}^{(x)}-M_{2\text{-hop}}^{(x)}$ is diagonal with entries $c_{\mathrm{up}}=\tfrac{a+3b}{2}$ on the $n-k$ up-edges ($0\to 1$) and $c_{\mathrm{down}}=\tfrac{3a+b}{2}$ on the $k$ down-edges ($1\to 0$), while $\|u_{\mathrm{up}}\|^2=(n-k)ab^2$ and $\|u_{\mathrm{down}}\|^2=kba^2$. By Sherman--Morrison on $D_{\mathrm{cl}}-2\theta_k(\gamma;0)u^{(x)}(u^{(x)})^T\succeq 0$, positivity at $\kappa=0$ is equivalent to
+\[
+1 \;-\; 2\theta_k(\gamma;0)\!\left(\frac{2(n-k)ab^2}{a+3b} + \frac{2kba^2}{3a+b}\right) \;\ge\; 0.
+\]
+Since $\tfrac{ab^2}{a+3b}-\tfrac{ba^2}{3a+b}=\tfrac{ab(b-a)(b+a)}{(a+3b)(3a+b)}\ge 0$ (Lean Theorem~16) and $\theta_k(\gamma;0)=\tfrac{2^n-1}{\psi_k+ (2^n-1)\phi_k}$ decreases with $d_x=na+k(b-a)$, both factors are simultaneously maximized at $k=0$, proving Part~(1).
+
+At $k=0$, $d_{\mathbf{0}}=na$, $\psi_m(0)=nab+\gamma(3\gamma+2na)$, $\phi_{\mathbf{0}}(0)=nab+\gamma(\gamma+2na)$, and $\tfrac{a+3b}{2}-2nab^2\theta_0(\gamma;0)=0$ clears directly to~\eqref{eq:qn_quad}. Substituting $\gamma_{\mathrm{unif}}=\tfrac{b(b-a)}{2(a+3b)}$ into the cleared left-hand side of~\eqref{eq:qn_quad} yields the exact positive identity
+\[
+(2^n+2)(a+3b)\big(b(b-a)\big)^2 \;+\; 16nab^2(a+3b)^2 \;>\; 0 \qquad (\forall n\ge 3,\;\forall b>a>0)
+\]
+(Lean Theorem~17), proving~\eqref{eq:qn_unif}; the $1\times 1$ coherence condition $(n+\tfrac{1}{2})a-\tfrac{1}{2}b+2\gamma\ge 0$ gives $\gamma_c^{\mathrm{coh}}$ (Lean Theorems~18--19, certified via $64\times 64$ Choi for $Q_2(1,7)$ and all-$k$ inertia for $Q_3,Q_4$ in Suite~4). For Part~(3), on $\vec{C}_n(p,1-p)$ ($n\ge 5$, $q:=1-p$), the classical block $S_{\mathrm{cl}}^{(0)}$ evaluates directly to the exact rank-$1$ matrix $pq\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$ (determinant $0$, trace $2pq\ge 0$, Lean Theorem~20 and Suite~4 inertia $(1,0,1)$), so $\kcl(\vec{C}_n(p,1-p))=0$. Since $\kcb(\gamma=0)=0$~\cite{ErikssonC24} and $\theta_w(\gamma;0)\le\theta_w(0;0)$ implies $0\le\kcb(\gamma)\le\kcl=0$, we conclude $\kcb(\vec{C}_n(p,1-p;\gamma))\equiv 0$ for all $\gamma\ge 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_hypercube_healing_and_wf4_selective_dephasing.pdf}
+\caption{\textbf{(a)} Minimal local dephasing $\gamma_c/a$ healing secularized thermal hypercubes $\Lcal_{Q_n}(a,b;\gamma)$ vs.\ Boltzmann ratio $b/a$: all Cartan thresholds ($n\ge 3$) sit strictly below the $n$-independent $O(1)$ ceiling $\tfrac{b(b-a)}{2(a+3b)}$ (dashed black), while $Q_2(1,7)$ heals linearly at $\gamma_c=\tfrac{1}{2}$. \textbf{(b)} $W(B_3)$-symmetry-protected selective dephasing healing on $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$ (Theorem~\ref{thm:wf4_heal}): the $3$D vector boundary $Q_{\mathrm{vec}}(L)$ (red) is invariant for all $\gamma\in[0,\infty]$ (leaving $(2.7,\tfrac{1}{4})$ unhealable), whereas the purely quantum $Q_{\mathrm{triv}}(S)$ boundary retreats downward as $\gamma$ grows (healing $(10,\tfrac{25}{36})$ at $\gamma_c\approx 0.707$) and disappears completely below $Q_{\mathrm{vec}}(L)$ in the Zeno limit, widening the strong-coupling corridor $27\times$.}\label{fig:fig2}
+\end{figure}
+
+\section{$W(B_3)$-Symmetry-Protected Selective Dephasing Healing on the $W(F_4)$ RG Bridge}\label{sec:wf4_heal}
+
+On the $48$-root self-dual $W(F_4)$ renormalization-group coupling bridge $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ introduced in~\cite{ErikssonC23,ErikssonC24} (intra-shell $D_4$ rates $\tfrac{1}{2}$, long-to-short rate $\alpha$, short-to-long rate $\beta$), dephasing-free thermal symmetry breaking exhibits a tricritical crossover at $g_\times\approx 4.48$ between the long-shell $3$D vector irrep $Q_{\mathrm{vec}}(L)$ ($z_c^{\mathrm{vec}}(\infty)=\tfrac{9}{13}$) and the short-shell $1$D trivial irrep $Q_{\mathrm{triv}}(S)$ ($z_c^{\mathrm{triv}}(\infty)=\tfrac{71}{72}$). Adding uniform local pure dephasing $g_i=\gamma\ge 0$ splits these two instabilities with surgical representation-theoretic precision.
+
+\begin{theorem}[$W(B_3)$-Symmetry-Protected Selective Dephasing Healing on $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$]\label{thm:wf4_heal}
+Equip $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ ($0<\beta\le\alpha$) with uniform local pure dephasing $g_i=\gamma\ge 0$ on all $48$ roots.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{$W(B_3)$ Schur Orthogonality and $Q_{\mathrm{vec}}(L)$ Immunity:} At every root $w$, the quantum rank-$1$ vector $u^{(w)}$ is $W(B_3)$-invariant and therefore projects \emph{exclusively} onto the $1$D trivial $2\times 2$ block $Q_{\mathrm{triv}}(w)$. Consequently, the $3$D vector block $Q_{\mathrm{vec}}(L)$ (as well as $L_1,L_3,S_2$) is \emph{identically independent of $\gamma\in[0,\infty]$} at $\kappa=0$: its phase boundary $P_{\mathrm{vec}}(\alpha,\beta)=0$ is intrinsically classical and cannot be healed by any local pure dephasing.
+\item \textbf{Exact Classical Positivity Equivalence:} In the classical Zeno limit $\gamma\to\infty$ ($\theta_w=0$), the short-shell trivial block determinant equals
+\begin{equation}\label{eq:detQtriv_cl}
+\det Q_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha) \;=\; \frac{N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)}{4(\alpha\beta+1)},
+\end{equation}
+where $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)=-12\alpha^3\beta^2+36\alpha^2\beta^3+84\alpha^2\beta^2+49\alpha^2\beta+36\alpha\beta^3+93\alpha\beta^2+108\alpha\beta+63\alpha+36\beta^2+21\beta$. Because $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$ forces $\alpha<2\beta+\tfrac{6}{5}<3\beta+7$, $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)>0$ holds \emph{unconditionally everywhere $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$}. Hence across the entire half-plane $0<\beta\le\alpha$,
+\begin{equation}\label{eq:wf4_cl_equiv}
+\kcl\!\big(G_{\mathrm{RG}}(F_4;\alpha,\beta)\big) > 0 \quad\Longleftrightarrow\quad P_{\mathrm{vec}}(\alpha,\beta) > 0.
+\end{equation}
+\item \textbf{Purely Quantum Tricritical Healing and $27\times$ Strong-Coupling Corridor Widening:} At any finite $\gamma\ge 0$, the short-shell trivial determinant satisfies the exact strictly increasing law in $\gamma$
+\begin{equation}\label{eq:detQtriv_th}
+4(\alpha\beta+1)\det Q_{\mathrm{triv}}(\beta,\alpha;\theta_S(\gamma)) \;=\; N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta) - \theta_S(\gamma)\,C_{\theta}(\alpha,\beta),
+\end{equation}
+where $C_{\theta}(\alpha,\beta)=144\alpha^4\beta^3+144\alpha^3\beta^3+564\alpha^3\beta^2+144\alpha^2\beta^2+428\alpha^2\beta+24\alpha\beta^2+72\alpha+24\beta>0$ and $\theta_S(\gamma)=\tfrac{47}{48(2+6\alpha\beta)+96(4+6\beta)\gamma+50\gamma^2}$. Thus every point in the strong-coupling tricritical wedge $\{P_{\mathrm{vec}}(\alpha,\beta)>0,\,N_{\mathrm{triv}}(\beta,\alpha)<0\}$ ($g>g_\times\approx 4.48$) is \emph{completely healed} above the unique positive root $\gamma_c^{\mathrm{triv}}(\alpha,\beta)$ of~\eqref{eq:detQtriv_th}:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item At the dipole-regime point $(g=\tfrac{27}{10},z=\tfrac{1}{4})$, $M^{(w_L)}$ remains $(11,3,0)$ for all $\gamma\in[0,\infty]$ (unhealable);
+\item At the tricritical witness $(g=10,z=\tfrac{25}{36})$, $M^{(w_L)}$ stays $(14,0,0)$ while $M^{(w_S)}$ heals from $(13,1,0)$ to $(14,0,0)$ across the certified bracket $\gamma_c^{\mathrm{triv}}\in(\tfrac{7069}{10000},\tfrac{7070}{10000})$ ($\approx 0.706962$);
+\item As $g\to\infty$, pure dephasing eliminates $Q_{\mathrm{triv}}(S)$ entirely and widens the positive fugacity corridor from $z\in(\tfrac{71}{72},\tfrac{72}{71})$ (width $\tfrac{143}{5112}\approx 0.02797$) back to $z\in(\tfrac{9}{13},\tfrac{13}{9})$ (width $\tfrac{88}{117}\approx 0.75214$), an exact widening factor $\tfrac{449856}{16731}\approx 26.89\times$ ($>26.8$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At a long root $w_L=(2,2,0,0)$, the $14$ neighbors split into $8$ long and $6$ short roots, and $u^{(w_L)}$ is constant on each shell, hence $W(B_3)$-invariant and strictly orthogonal to the $3$D vector irrep $Q_{\mathrm{vec}}$, $L_1$, $L_3$, and $S_2$; by $L\leftrightarrow S$ duality the same holds at $w_S$. Thus in~\eqref{eq:Mw_gamma} at $\kappa=0$, only the $2\times 2$ trivial block $Q_{\mathrm{triv}}$ depends on $\theta_w(\gamma;0)$, proving Part~(1).
+
+Projecting the exact classical matrix $D_w^{-1/2}S_{\mathrm{cl}}^{(w)}D_w^{-1/2}$ onto $(\mathbf{1}_L/\sqrt{8},\mathbf{1}_S/\sqrt{6})$ yields $Q_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)$ (verified symbolically with $0$ mismatches against the exact $14\times 14$ rational matrix and certified at $(1,1)$ via \texttt{Mat2} in Lean Theorem~26) and~\eqref{eq:detQtriv_cl} after swapping $\alpha\leftrightarrow\beta$. Its sole negative monomial $-12\alpha^3\beta^2$ pairs cleanly against $+36\alpha^2\beta^3+84\alpha^2\beta^2=12\alpha^2\beta^2(3\beta+7-\alpha)$. By~\cite[Theorem~7.1]{ErikssonC24}, $P_{\mathrm{vec}}(\alpha,\beta)\ge 0$ implies $\alpha<2\beta+\tfrac{6}{5}$, on which $3\beta+7-\alpha>\beta+\tfrac{29}{5}>0$, proving $N_{\mathrm{triv}}^{\mathrm{cl}}(\alpha,\beta)>0$ unconditionally (Lean Theorem~21; long-shell positivity $N_{\mathrm{triv}}^{\mathrm{cl}}(\beta,\alpha)>0$ for all $0<\beta\le\alpha$ is Lean Theorem~22). Together with $L_1,L_3,S_2,P_{\mathrm{vec}}(\beta,\alpha)>0$ from~\cite{ErikssonC24}, this establishes~\eqref{eq:wf4_cl_equiv}.
+
+Subtracting $2\theta_S(\gamma)u^{(w_S)}(u^{(w_S)})^T$ yields the exact linear-in-$\theta_S$ determinant~\eqref{eq:detQtriv_th}, where every term of $C_\theta(\alpha,\beta)$ is strictly positive (and setting $\theta_S(0)=\tfrac{47}{48(2+6\alpha\beta)}$ recovers Cycle~24's $14$-term polynomial $N_{\mathrm{triv}}(\beta,\alpha)$ identically, Lean Theorem~23). Because every vertex of $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ has $\rho=2+6\alpha\beta$ and $d_{w_S}=4+6\beta$,~\eqref{eq:theta_gamma} gives $\theta_S(\gamma)=\tfrac{47}{48(2+6\alpha\beta)+96(4+6\beta)\gamma+50\gamma^2}$, strictly decreasing from $\theta_S(0)$ to $0$. The certified healing bracket at $(g=10,z=\tfrac{25}{36})$ and the $26.89\times$ widening ratio are proved in Lean Theorems~24--25 and audited by exact $14\times 14$ $LDL^T$ inertia in Suite~5 (which also certifies the strong-coupling healing witness $g=20,z=\tfrac{81}{100}$).
+\end{proof}
+
+\section{Dual Machine Verification Architecture and Scope}\label{sec:verify}
+
+Every algebraic identity, matrix Sylvester positivity proof, rational inertia certificate, and full $N^3\times N^3$ Choi equivalence in this paper is independently certified by two complementary zero-float verification layers archived in the public MIT repository (\url{https://github.com/lluiseriksson/dephasing-augmented-asymmetric-quantum-bsm}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Layer 1 — Standalone Lean~4.36.0} (\text{\small\texttt{lean/DephasingAugmentedAsymmetricBsm.lean}}): $26$ standalone \texttt{Init}-only theorems compiled under \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (\texttt{\#print axioms} audited).
+\item \textbf{Layer 2 — Zero-Float Exact $\Qbb$ Suite} (\text{\small\texttt{verify/verify\_zero\_float.py}}): Pure Python standard library (\texttt{fractions.Fraction}, \texttt{ast}, \texttt{hashlib}, \texttt{json}), audited \texttt{ZERO\_FLOAT\_AST\_CLEAN}, certifying $6/6$ suites with canonical digest
+\[
+\text{\footnotesize\texttt{master\_sha256: 4a3e41fcf90bb2714238a3e264897b825c44fd893304bdbf587bf276c74f69e6}}.
+\]
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Explicit theorem-to-artifact verification scope mapping (Lean~4.36.0 Layer~1 and Zero-Float $\Qbb$ Layer~2).}\label{tab:verify}
+\vspace{4pt}
+\begin{tabular}{@{}p{3.3cm}p{5.1cm}p{6.0cm}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4.36.0 Layer~1 (\texttt{Init}-only)} & \textbf{Zero-Float Exact $\Qbb$ Layer~2} \\
+\midrule
+Thm~\ref{thm:gabsm} ($\gamma$-ABSM \& Zeno limit) & \texttt{thm01}--\texttt{thm03} (coherence diag+rank-$1$, SM monotonicity, $O(\gamma^{-2})$ Zeno decay) & \textbf{Suite~1:} Direct $N^3\times N^3$ rational Choi vs.\ $\gamma$-ABSM across $4$ local + $1$ collective dephasing graphs + Zeno $g\in\{1,10,100\}$ convergence \\
+Thm~\ref{thm:lsigma} (Exact $\Lcal_\sigma$ \& ancilla drop) & \texttt{thm04}--\texttt{thm09} ($1\times 1$ cancel, exact $\lambda_v^{(w)}$ collapse, $\psi/\phi>0$, witness, strict hierarchy, tracial max) & \textbf{Suite~2:} Direct $N^3\times N^3$ Choi at exact $\tfrac{1}{2}+\tfrac{1}{\Tr(\sigma^{-1})}$ and $+\varepsilon$ across $8$ states ($N=2..4$) + witness \& $d=1$ ancilla-drop checks \\
+Thm~\ref{thm:qubitdip} (Qubit anti-Zeno dip \& $K_N$) & \texttt{thm10}--\texttt{thm15} ($\gamma-(2p-1)$ factor, $\kcb>0$, AM--GM dip, tracial no-dip, $H(p,\tfrac{1}{3})>0$, $p=\tfrac{3}{4}$ bracket) & \textbf{Suite~3:} Exact $8\times 8$ Choi dip certification ($p=\tfrac{3}{4}$, $p=\tfrac{99}{100}$ $<0.087$) + $K_3$ hierarchical healing bracket \\
+Thm~\ref{thm:qn_heal} ($Q_n$ uniform healing \& $\vec{C}_n$) & \texttt{thm16}--\texttt{thm20} (all-$k$ dominance, uniform $\tfrac{b(b-a)}{2(a+3b)}$ all-$n\ge 3$, $Q_{2..4}$ brackets, $\vec{C}_n$ rank-$1$ \texttt{Mat2}) & \textbf{Suite~4:} Full $64\times 64$ Choi of $Q_2(1,7)$ ($\gamma_c=\tfrac{1}{2}$), all-$k$ $Q_3,Q_4$ healing brackets + uniform bound, $\vec{C}_{5..7}$ $(1,0,1)$ rigidity \\
+Thm~\ref{thm:wf4_heal} ($W(B_3)$-selective $W(F_4)$ healing) & \texttt{thm21}--\texttt{thm26} ($N_{\mathrm{triv}}^{\mathrm{cl}}>0$ on $P_{\mathrm{vec}}\ge 0$, long-shell pos., $\theta$ linearity \& C24 recovery, $\gamma_c^{\mathrm{triv}}$ bracket, $26.89\times$ ratio, \texttt{Mat2}) & \textbf{Suite~5:} Exact $14\times 14$ $LDL^T$ inertia on unhealable $(2.7,\tfrac{1}{4})$ $(11,3,0)$, healed $(10,\tfrac{25}{36})$ in $(\tfrac{7069}{10000},\tfrac{7070}{10000})$, and $(20,\tfrac{81}{100})$ widening \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Problems}\label{sec:open}
+
+The $\gamma$-ABSM Master Equation reveals that pure dephasing acts as a surgical spectral filter separating genuinely quantum coherence instabilities from classical Markov curvature obstructions. Three concrete open problems stand out:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Exact Complete Curvature under Collective (Non-Local) Dephasing:} For general collective dephasing $H_\alpha=\diag(h^{(\alpha)})$, $G_{\mathrm{deph}}^{(w)}(D)$ is a low-rank Euclidean Gram matrix rather than diagonal-plus-rank-$1$. Characterizing the optimal rank-$1$ Hamiltonian $H=\diag(h)$ that maximizes $\kcb(\Lcal_{R,D})$ at fixed dephasing budget $\sum_i h_i^2$ remains open.
+\item \textbf{Anti-Zeno Curvature Dips Beyond $N=2$ and Entropic Counterparts:} Does the non-tracial anti-Zeno dip phenomenon of Theorem~\ref{thm:qubitdip} persist for Carlen--Maas / Datta--Rouz\'e entropic Ricci curvature $\kappa_{\mathrm{ent}}(\Lcal_{K_2(\pi;\gamma)})$~\cite{CarlenMaas2017,CarlenMaas2020,DattaRouze2020}, or is it a sharp signature distinguishing complete Bakry--\'Emery curvature from KMS-entropic curvature?
+\item \textbf{Non-Diagonal Coherent Hamiltonians and $D_4$ Gauge-Field RG Flows:} Extending $\gamma$-ABSM to generators with non-commuting coherent drift $[H_0,\cdot]$ and testing whether $W(B_3)$-selective dephasing healing stabilizes full $SU(2)$ lattice Yang--Mills $D_4$ renormalization-group blocking kernels remain compelling directions for future work.
+\end{enumerate}
+
+\begin{thebibliography}{10}
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{CarlenMaas2020}
+E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.\ Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+
+\bibitem{DattaRouze2020}
+N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+
+\bibitem{ErikssonC18}
+L.~Eriksson, \emph{The Quantum Bochner--Sherman--Morrison Master Equation for Complete Bakry--\'Emery Curvature of Finite-State Davies Semigroups}, AIRR \texttt{ARR-2026-0B97X9S3M48T8J9Z} (2026).
+
+\bibitem{ErikssonC23}
+L.~Eriksson, \emph{Closing the Cartan--Killing Quantum Ricci Classification and the Chevalley Sign Dichotomy: Unconditional All-Rank Global Equality for $B_n$ and $C_n$, Structure-Constant Collapse, and Self-Dual $W(F_4)$ RG-Bridge Optimality}, AIRR \texttt{ARR-2026-1YEPNQ1A288J6A8S} (2026).
+
+\bibitem{ErikssonC24}
+L.~Eriksson, \emph{The Asymmetric Non-Tracial Quantum Bochner--Sherman--Morrison Master Equation: Dephasing-Removal Collapse on Complete Thermal Graphs, Secularization-Induced Sign Flip on Thermal Hypercubes, Chiral Cycle Flatness, and $W(F_4)$ Thermal Symmetry Breaking}, AIRR \texttt{ARR-2026-6FWGPKZRVA9DF9PZ} (2026).
+
+\bibitem{LiJungeLaRacuente2020}
+H.~Li, M.~Junge, and N.~LaRacuente, \emph{Graph H\"ormander systems}, arXiv:2006.14578 (2020).
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Commun.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+
+\bibitem{WirthZhang2023}
+M.~Wirth and H.~Zhang, \emph{Curvature-dimension conditions for symmetric quantum Markov semigroups}, Ann.\ Henri Poincar\'e \textbf{24} (2023), 717--750.
+\end{thebibliography}
+
+\end{document}
